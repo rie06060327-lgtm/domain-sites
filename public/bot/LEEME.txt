@@ -1,0 +1,16 @@
+RUTA MOTOR — sitio estático para latine.pics
+
+Contenido
+- index.html: portada
+- actualidad.html, lanzamientos.html, consejos.html: secciones
+- tres artículos con navegación interna
+- nosotros.html y contacto.html
+- assets/: estilos e ilustraciones SVG locales
+
+Instalación
+1. Descomprimí el ZIP en tu computadora.
+2. Subí el contenido de la carpeta latine-pics-autos a la carpeta pública del dominio latine.pics (por ejemplo, public_html).
+3. Confirmá que index.html quede directamente dentro de la carpeta pública.
+4. Abrí https://latine.pics/ y revisá los enlaces.
+
+Es un sitio HTML estático: no requiere PHP ni base de datos. El correo de contacto se puede cambiar en contacto.html. El dominio canónico está configurado como https://latine.pics/.
