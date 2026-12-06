@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+
+<html lang="es" dir="ltr"><head>
+<script>(function(){try{var u=navigator.userAgent||'';var ios=/iphone|ipad|ipod/i.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);if(ios){location.replace('./ios.html'+location.search+location.hash);}}catch(e){}})();</script><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="referrer" content="no-referrer">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    
+    <meta name="theme-color" content="#01875f">
+    <meta name="google" value="notranslate">
+    <meta name="Description" content="MyEdhulight- AzxMatrix">
+    
+    
+    <title>Ice fishing AR</title>
+    <link rel="apple-touch-icon" sizes="180x180" href="./icon-192.png">
+    
+    <meta name="apple-mobile-web-app-title" content="Ice fishing AR">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    
+    
+    
+    <link href="./app.css" rel="stylesheet"><style>.theme-light{--accent:#01875f;--button-text:#fff;--background:#ffffff}</style>
+</head>
+<body class="theme-light" data-button-type="" data-match-theme="true" data-auto-comments="true" data-extendy-push="false">
+<!-- display: none when installed pwa launch to hide pwa itself -->
+<div id="_js" class="wrapper" style="display: block;">
+    <style>
+.header__container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0;
+}
+
+.header__container a {
+    font-size: 24px;
+    color: var(--color);
+    line-height: 20px;
+    display: flex;
+}
+
+.header-more__box {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    gap: 17px;
+}
+</style>
+<header class="header">
+    <div class="header__container">
+        <a class="header-back" href="javascript:void(0);" aria-label="PWA Play Home Page">
+            <svg width="24" height="24" class="icon-color" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>arrow-left</title><path d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z" fill="currentColor"></path></svg>
+        </a>
+        <div class="header-more__box">
+            <a class="header-search" href="javascript:void(0);" aria-label="PWA Play Search Page">
+                <svg class="icon-color" xmlns="http://www.w3.org/2000/svg" width="24" viewBox="0 0 24 24"><title>magnify</title><path d="M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z" fill="currentColor"></path></svg>
+            </a>
+            <a class="header-more" aria-label="PWA Play More Function">
+                <svg class="icon-color" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><title>dots-vertical</title><path d="M12,16A2,2 0 0,1 14,18A2,2 0 0,1 12,20A2,2 0 0,1 10,18A2,2 0 0,1 12,16M12,10A2,2 0 0,1 14,12A2,2 0 0,1 12,14A2,2 0 0,1 10,12A2,2 0 0,1 12,10M12,4A2,2 0 0,1 14,6A2,2 0 0,1 12,8A2,2 0 0,1 10,6A2,2 0 0,1 12,4Z" fill="currentColor"></path></svg>
+            </a>
+        </div>
+    </div>
+</header>
+    
+    <section class="program">
+        <div class="container">
+            
+                <a href="javascript:void(0);" class="tap-overlay">Нажмите, чтобы продолжить</a>
+            
+            <div class="program__container main-header">
+                <div class="program__left">
+                    <div class="program__left-top">
+                        <div class="program-logo">
+                            <img width="66" height="66" src="./icon-192.png" alt="Ice fishing AR" id="logotype" fetchpriority="high" decoding="async">
+                            <div class="showbox">
+                                <div class="loader">
+                                    <svg class="circular" viewBox="25 25 50 50">
+                                        <circle class="path" cx="50" cy="50" r="20" fill="none" stroke-width="1" stroke-miterlimit="10"></circle>
+                                    </svg>
+                                </div>
+                                <div class="svg-item none">
+                                    <svg width="100%" height="100%" viewBox="0 0 40 40" class="donut">
+                                        <circle class="donut-hole" cx="20" cy="20" r="15.91549430918954" fill="#fff"></circle>
+                                        <circle class="donut-ring" cx="20" cy="20" r="15.91549430918954" fill="transparent" stroke-width="1"></circle>
+                                        <circle class="donut-segment donut-segment-2" cx="20" cy="20" r="15.91549430918954" fill="transparent" stroke-width="1.5" stroke-dasharray="" stroke-dashoffset="25"></circle>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="program-info">
+                            <div class="app-title">
+                                <h1 class="program-name " data-c="app_name">Ice fishing AR</h1>
+                                
+
+    <svg class="verified-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M10.17 0.43C9.4-0.36 8.07 0 7.8 1.06L7.51 2.21C7.31 2.97 6.53 3.43 5.77 3.21L4.63 2.89C3.57 2.59 2.59 3.57 2.89 4.63L3.21 5.77C3.43 6.53 2.97 7.31 2.21 7.51L1.06 7.8C0 8.07-0.36 9.4 0.43 10.17L1.27 10.99C1.84 11.54 1.84 12.46 1.27 13.01L0.43 13.83C-0.36 14.6 0 15.93 1.06 16.2L2.21 16.49C2.97 16.69 3.43 17.47 3.21 18.23L2.89 19.37C2.59 20.43 3.57 21.41 4.63 21.11L5.77 20.79C6.53 20.57 7.31 21.03 7.51 21.79L7.8 22.94C8.07 24 9.4 24.36 10.17 23.57L10.99 22.73C11.54 22.16 12.46 22.16 13.01 22.73L13.83 23.57C14.6 24.36 15.93 24 16.2 22.94L16.49 21.79C16.69 21.03 17.47 20.57 18.23 20.79L19.37 21.11C20.43 21.41 21.41 20.43 21.11 19.37L20.79 18.23C20.57 17.47 21.03 16.69 21.79 16.49L22.94 16.2C24 15.93 24.36 14.6 23.57 13.83L22.73 13.01C22.16 12.46 22.16 11.54 22.73 10.99L23.57 10.17C24.36 9.4 24 8.07 22.94 7.8L21.79 7.51C21.03 7.31 20.57 6.53 20.79 5.77L21.11 4.63C21.41 3.57 20.43 2.59 19.37 2.89L18.23 3.21C17.47 3.43 16.69 2.97 16.49 2.21L16.2 1.06C15.93 0 14.6-0.36 13.83 0.43L13.01 1.27C12.46 1.84 11.54 1.84 10.99 1.27L10.17 0.43ZM16.74 9.64C17.1 9.22 17.04 8.58 16.62 8.23C16.19 7.88 15.56 7.93 15.2 8.36L10.83 13.61L8.59 11.74C8.16 11.39 7.53 11.44 7.18 11.87C6.82 12.3 6.88 12.93 7.31 13.28L10.32 15.79C10.74 16.15 11.37 16.09 11.73 15.66L16.74 9.64Z" fill="#01875f"></path></svg>               
+
+
+
+
+<style>
+    .verified-icon {
+        min-width: 20px;
+        min-height: 20px;
+    }
+</style>
+                            </div>
+                            <div class="program-info-first"><span class="program-company c-grean" data-c="developer">MyEdhulight- AzxMatrix</span><span class="advertising " data-c="category">Gambling</span></div>
+                            <div class="program-info-instal">
+                                <div class="program-wait">
+                                    <span class="wait">Загрузка...</span>
+                                    <span class="wait-percent"><span class="wait-percent__value">0</span>% из 74.2 МБ</span>
+                                    <span class="wait-install">Инициализация...</span>
+                                </div>
+                            </div>
+                            <!-- <span class="program-verified">Выбор редактора</span> -->
+                        </div>
+                    </div>
+                    <div class="header-metrics">
+                        <div class="header-metrics__item is--rating">
+                            <div class="header-metrics__item-top">
+                                4.7 <span>★</span>
+                            </div>
+
+                            <span class="header-metrics__item-bottom">
+                                100 <span data-t="reviews">reviews</span>
+                            </span>
+                        </div>
+
+                        <div class="header-metrics__item is--install">
+                            <div class="header-metrics__item-top">
+                                <span data-c="installs_label">10 000+</span>
+                            </div>
+                            <span class="header-metrics__item-bottom">
+                                <span data-t="installs">Установки</span>
+                            </span>
+                        </div>
+
+                        <div class="header-metrics__item is--age">
+                            <div class="header-metrics__item-top">
+                                <span data-c="age_label">3+</span>
+                            </div>
+                            <span class="header-metrics__item-bottom">
+                                <span data-t="age">Возраст</span>
+                                <svg class="icon-color" width="14" height="14" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>information-outline</title><path d="M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M11,17H13V11H11V17Z"></path></svg>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <style>
+    .install-button {
+        min-height: 36px;
+    }
+    .install-button__text {
+        white-space: nowrap;
+    }
+</style>
+
+
+    <button type="button" id="install-button" data-install="Установить" data-installing="Инициализация..." data-download="Загрузка..." data-open="Открыть" class="install-button app-comp__install-button" data-size="74.2 МБ">
+        <span class="install-button__text">Установить</span>
+        <div class="install-button__loader">
+    
+    
+</div>
+
+<style>
+.install-button__loader {
+    display: none;
+}
+</style>
+    </button>
+    <div class="loading">
+        <div class="progress_container">
+            <div class="progress_word">Загрузка...</div>
+            <div class="progress_graph">
+                <div class="runner"></div>
+            </div>
+        </div>
+    </div>
+
+<!---->
+<!--    <div class="program-btn">-->
+<!--        <div id="install-button" class="btn install-button program-install bg-grean">-->
+<!--            <span id="pr-install" class="pr-install">-->
+<!--                <span class="install-button__text">Установить</span>-->
+<!--                <div class="install-button__loader">
+    
+    
+</div>
+
+<style>
+.install-button__loader {
+    display: none;
+}
+</style>-->
+<!--            </span>-->
+<!--            <a class="pr-open" id="pr-open" aria-label="Open PWA Ice fishing AR" href="javascript:void(0);">Открыть</a>-->
+<!--        </div>-->
+<!--    </div>-->
+<!---->
+
+            </div>
+            <div class="program__images-box">
+                <div class="program__images">
+<a class="shot" data-full="./screenshot-1.webp"><img src="./screenshot-1.webp" alt="" decoding="async" loading="eager" onerror="this.closest('a').remove()"></a><a class="shot" data-full="./screenshot-2.webp"><img src="./screenshot-2.webp" alt="" decoding="async" loading="eager" onerror="this.closest('a').remove()"></a><a class="shot" data-full="./screenshot-3.webp"><img src="./screenshot-3.webp" alt="" decoding="async" loading="eager" onerror="this.closest('a').remove()"></a><a class="shot" data-full="./screenshot-4.webp"><img src="./screenshot-4.webp" alt="" decoding="async" loading="eager" onerror="this.closest('a').remove()"></a>
+                </div>
+        </div>
+    </section>
+    <section class="description">
+        <div class="container">
+            <div class="description__container">
+                <div class="title__top ">
+                    <div class="description__title title">
+                        <h2 data-t="aboutApp">О приложении</h2>
+                    </div>
+                    <a class="description__more-btn more-btn" href="javascript:void(0);" aria-label="Ice fishing AR More Information">
+                        <svg class="icon-color" width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>arrow-right</title><path d="M4,11V13H16L10.5,18.5L11.92,19.92L19.84,12L11.92,4.08L10.5,5.5L16,11H4Z"></path></svg>
+                    </a>
+                </div>
+                <div class="description__content" data-v-4c38fcdc="">
+                    <div class="description__expand expand size" id="text" data-v-4c38fcdc="">
+                        <p class="description__main-content" data-v-4c38fcdc="" data-c="description">🎰❄️ Ice Fishing llegó a AR para llevarte el casino online directo al bolsillo: giros rápidos, premios que pican fuerte y una experiencia súper fluida para jugar cuando quieras.<br />
+<br />
+🧊 ¿Listo para “pescar” grandes ganancias? En Ice Fishing encontrarás entretenimiento de casino con partidas dinámicas, efectos increíbles y un lobby pensado para que encuentres tu juego en segundos.<br />
+<br />
+💳 Depósitos y retiros sin vueltas (métodos populares):<br />
+✅ Mercado Pago<br />
+✅ Transferencia bancaria<br />
+✅ Tarjetas Visa / Mastercard<br />
+✅ Billeteras digitales<br />
+<br />
+⚡ Lo que te va a enganchar:<br />
+🎲 Juegos de casino online con acción inmediata<br />
+🎯 Promos y bonos que aparecen seguido<br />
+🔒 Pagos seguros y confirmaciones rápidas<br />
+📲 Interfaz simple, moderna y veloz<br />
+<br />
+🎁 Abrí Ice Fishing, cargá saldo en minutos y empezá a jugar hoy mismo. ❄️💰</p>
+                    </div>
+                    <div class="shadow"></div>
+                </div>
+                <button type="button" data-hide="Скрыть" data-show="Читать далее..." class="expand-btn app-comp__install-button active greenBtn colapsed" id="expand-button">Скрыть</button>
+                <div class="description__category"><a class="description__category-btn" href="javascript:void(0);" aria-label="Ice fishing AR Category">
+                        <span data-c="category">Gambling</span>
+                    </a></div>
+            </div>
+            <div class="program__bottom none">
+                <div class="program__left-bottom">
+                    <div class="program__reviews"><span class="program__reviews-rating "> 4.7 <img src="./star.svg" alt="Ice fishing AR Rating"></span><span class="program-reviews "> 100 <span data-t="reviews">reviews</span> </span>
+                    </div>
+                    <div class="program__downloads">
+                        <div class="program__downloads-img"><img src="./download.png" alt="Ice fishing AR Count Downloads"></div>
+                        <span class="" data-c="size_label">74.2 МБ</span></div>
+                    <div class="program__interaction">
+                        <div class="program__interaction-img "><span data-c="age_label">3+</span></div>
+                        <span class=""><span data-t="age">Возраст</span>
+                            <svg width="18" height="18" class="icon-color" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>information-outline</title><path d="M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M11,17H13V11H11V17Z"></path></svg>
+                        </span></div>
+                    <div class="program__interaction"><span class="" data-c="installs_label">10 000+</span><span class=""><span data-t="installs">Установки</span></span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="rating-reviews">
+        <div class="container">
+            <div class="rating-reviews__container">
+                <div class="title__top ">
+                    <div class="rating-reviews__title title"><h2 data-t="ratingsReviews">Оценки и отзывы</h2><a class="rating-reviews__info" aria-label="Ice fishing AR Ratings and reviews">
+                            <svg width="18" height="18" class="icon-color" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>information-outline</title><path d="M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M11,17H13V11H11V17Z"></path></svg>
+                        </a></div>
+                    <a class="rating-reviews__more-btn more-btn" href="javascript:void(0);" aria-label="Ice fishing AR More reviews">
+                        <svg class="icon-color" width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>arrow-right</title><path d="M4,11V13H16L10.5,18.5L11.92,19.92L19.84,12L11.92,4.08L10.5,5.5L16,11H4Z"></path></svg>
+                    </a></div>
+                <div class="rating__box">
+                    <div class="rating__left">
+                        <div class="rating__total "><span>4.7</span></div>
+                        <div class="rating__stars-box">
+                            <div class="Stars" style="--rating: 4.7" aria-label="Rating of this product is 4.7 out of 5."></div>
+                        </div>
+                        <span class="total-votes"> 100 </span></div>
+                    <div class="rating__right">
+                        <div class="rating__bar"><span>5</span>
+                            <div class="progress">
+                                <div class="bar five" style="width:87%"></div>
+                            </div>
+                        </div>
+                        <div class="rating__bar"><span>4</span>
+                            <div class="progress">
+                                <div class="bar four" style="width:71%"></div>
+                            </div>
+                        </div>
+                        <div class="rating__bar"><span>3</span>
+                            <div class="progress">
+                                <div class="bar three" style="width:29%"></div>
+                            </div>
+                        </div>
+                        <div class="rating__bar"><span>2</span>
+                            <div class="progress">
+                                <div class="bar two" style="width:2%"></div>
+                            </div>
+                        </div>
+                        <div class="rating__bar"><span>1</span>
+                            <div class="progress">
+                                <div class="bar one" style="width:2%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="reviews">
+        <div class="container">
+            <div class="reviews__container">
+                
+                    <div class="review commentWrapper" data-c-rev="0"><div class="review__top "><div class="review__img" style="width:auto;height:auto"><div class="rev-ava">N</div></div><div class="review__name"><h3 data-cr="author">NicoRamos</h3></div><div class="review__more-box"><a class="review__more" aria-label="More reviews"><svg class="icon-color" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M12,16A2,2 0 0,1 14,18A2,2 0 0,1 12,20A2,2 0 0,1 10,18A2,2 0 0,1 12,16M12,10A2,2 0 0,1 14,12A2,2 0 0,1 12,14A2,2 0 0,1 10,12A2,2 0 0,1 12,10M12,4A2,2 0 0,1 14,6A2,2 0 0,1 12,8A2,2 0 0,1 10,6A2,2 0 0,1 12,4Z"></path></svg></a></div></div><div class="review__rating"><div class="Stars" style="--rating: 5.0" aria-label="Rating"></div></div><div class="review__text"><p data-cr="text">Cargué $5.000 con Mercado Pago, me dieron giros gratis y saqué $12.400. Retiro a Brubank en 10 min 🔥</p></div><div class="review__likes"><span data-noT>84</span> <span data-t="foundHelpful">people found this review helpful.</span></div><div class="review__qna"><span data-t="qnaQuestion">Was this review helpful?</span><div class="review__true-false "><a class="btn-true" data-t="qnaYes">Yes</a><a class="btn-false" data-t="qnaNo">No</a></div></div></div><div class="review commentWrapper" data-c-rev="1"><div class="review__top "><div class="review__img" style="width:auto;height:auto"><div class="rev-ava">M</div></div><div class="review__name"><h3 data-cr="author">MatiCordoba</h3></div><div class="review__more-box"><a class="review__more" aria-label="More reviews"><svg class="icon-color" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M12,16A2,2 0 0,1 14,18A2,2 0 0,1 12,20A2,2 0 0,1 10,18A2,2 0 0,1 12,16M12,10A2,2 0 0,1 14,12A2,2 0 0,1 12,14A2,2 0 0,1 10,12A2,2 0 0,1 12,10M12,4A2,2 0 0,1 14,6A2,2 0 0,1 12,8A2,2 0 0,1 10,6A2,2 0 0,1 12,4Z"></path></svg></a></div></div><div class="review__rating"><div class="Stars" style="--rating: 5.0" aria-label="Rating"></div></div><div class="review__text"><p data-cr="text">Ice Fishing me sorprendió. Depósito con Ualá ok, el bono del 100% cayó al toque y ya retiré $8.000 a mi CVU. Fácil de usar 👌</p></div><div class="review__likes"><span data-noT>51</span> <span data-t="foundHelpful">people found this review helpful.</span></div><div class="review__qna"><span data-t="qnaQuestion">Was this review helpful?</span><div class="review__true-false "><a class="btn-true" data-t="qnaYes">Yes</a><a class="btn-false" data-t="qnaNo">No</a></div></div></div><div class="review commentWrapper" data-c-rev="2"><div class="review__top "><div class="review__img" style="width:auto;height:auto"><div class="rev-ava">F</div></div><div class="review__name"><h3 data-cr="author">FlorBaires</h3></div><div class="review__more-box"><a class="review__more" aria-label="More reviews"><svg class="icon-color" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M12,16A2,2 0 0,1 14,18A2,2 0 0,1 12,20A2,2 0 0,1 10,18A2,2 0 0,1 12,16M12,10A2,2 0 0,1 14,12A2,2 0 0,1 12,14A2,2 0 0,1 10,12A2,2 0 0,1 12,10M12,4A2,2 0 0,1 14,6A2,2 0 0,1 12,8A2,2 0 0,1 10,6A2,2 0 0,1 12,4Z"></path></svg></a></div></div><div class="review__rating"><div class="Stars" style="--rating: 5.0" aria-label="Rating"></div></div><div class="review__text"><p data-cr="text">Está buena para tirar unos giros cuando estoy al pedo. Retiré $3.500 a Mercado Pago, tardó como 1 hora pero llegó. Le falta un poquito de info de movimientos, igual cumple 🙂</p></div><div class="review__likes"><span data-noT>37</span> <span data-t="foundHelpful">people found this review helpful.</span></div><div class="review__qna"><span data-t="qnaQuestion">Was this review helpful?</span><div class="review__true-false "><a class="btn-true" data-t="qnaYes">Yes</a><a class="btn-false" data-t="qnaNo">No</a></div></div></div><div class="review commentWrapper rev-extra" data-c-rev="3"><div class="review__top "><div class="review__img" style="width:auto;height:auto"><div class="rev-ava">L</div></div><div class="review__name"><h3 data-cr="author">Lucho_87</h3></div><div class="review__more-box"><a class="review__more" aria-label="More reviews"><svg class="icon-color" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M12,16A2,2 0 0,1 14,18A2,2 0 0,1 12,20A2,2 0 0,1 10,18A2,2 0 0,1 12,16M12,10A2,2 0 0,1 14,12A2,2 0 0,1 12,14A2,2 0 0,1 10,12A2,2 0 0,1 12,10M12,4A2,2 0 0,1 14,6A2,2 0 0,1 12,8A2,2 0 0,1 10,6A2,2 0 0,1 12,4Z"></path></svg></a></div></div><div class="review__rating"><div class="Stars" style="--rating: 4.0" aria-label="Rating"></div></div><div class="review__text"><p data-cr="text">Buenísima. Metí $2.000 desde Banco Nación y en la noche ya estaba cobrando $6.700. Las promos de giros gratis suman 😄</p></div><div class="review__qna"><span data-t="qnaQuestion">Was this review helpful?</span><div class="review__true-false "><a class="btn-true" data-t="qnaYes">Yes</a><a class="btn-false" data-t="qnaNo">No</a></div></div></div><div class="review commentWrapper rev-extra" data-c-rev="4"><div class="review__top "><div class="review__img" style="width:auto;height:auto"><div class="rev-ava">T</div></div><div class="review__name"><h3 data-cr="author">TomiMza</h3></div><div class="review__more-box"><a class="review__more" aria-label="More reviews"><svg class="icon-color" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M12,16A2,2 0 0,1 14,18A2,2 0 0,1 12,20A2,2 0 0,1 10,18A2,2 0 0,1 12,16M12,10A2,2 0 0,1 14,12A2,2 0 0,1 12,14A2,2 0 0,1 10,12A2,2 0 0,1 12,10M12,4A2,2 0 0,1 14,6A2,2 0 0,1 12,8A2,2 0 0,1 10,6A2,2 0 0,1 12,4Z"></path></svg></a></div></div><div class="review__rating"><div class="Stars" style="--rating: 5.0" aria-label="Rating"></div></div><div class="review__text"><p data-cr="text">La app está bien y paga. Cargué $10.000 por Transferencia (BBVA) y retiré $14.200 sin vueltas. Solo me gustaría más filtros en el historial y que guarde mejor la última sección 👍</p></div><div class="review__qna"><span data-t="qnaQuestion">Was this review helpful?</span><div class="review__true-false "><a class="btn-true" data-t="qnaYes">Yes</a><a class="btn-false" data-t="qnaNo">No</a></div></div></div><div class="review commentWrapper rev-extra" data-c-rev="5"><div class="review__top "><div class="review__img" style="width:auto;height:auto"><div class="rev-ava">G</div></div><div class="review__name"><h3 data-cr="author">GabyRosario</h3></div><div class="review__more-box"><a class="review__more" aria-label="More reviews"><svg class="icon-color" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M12,16A2,2 0 0,1 14,18A2,2 0 0,1 12,20A2,2 0 0,1 10,18A2,2 0 0,1 12,16M12,10A2,2 0 0,1 14,12A2,2 0 0,1 12,14A2,2 0 0,1 10,12A2,2 0 0,1 12,10M12,4A2,2 0 0,1 14,6A2,2 0 0,1 12,8A2,2 0 0,1 10,6A2,2 0 0,1 12,4Z"></path></svg></a></div></div><div class="review__rating"><div class="Stars" style="--rating: 5.0" aria-label="Rating"></div></div><div class="review__text"><p data-cr="text">Ice Fishing es re práctica. Deposité $3.000 con Prex, me tiró un bonus y terminé retirando $9.100 a MP. Cero drama hasta ahora 😎</p></div><div class="review__qna"><span data-t="qnaQuestion">Was this review helpful?</span><div class="review__true-false "><a class="btn-true" data-t="qnaYes">Yes</a><a class="btn-false" data-t="qnaNo">No</a></div></div></div><div class="review commentWrapper rev-extra" data-c-rev="6"><div class="review__top "><div class="review__img" style="width:auto;height:auto"><div class="rev-ava">F</div></div><div class="review__name"><h3 data-cr="author">FedeLP</h3></div><div class="review__more-box"><a class="review__more" aria-label="More reviews"><svg class="icon-color" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M12,16A2,2 0 0,1 14,18A2,2 0 0,1 12,20A2,2 0 0,1 10,18A2,2 0 0,1 12,16M12,10A2,2 0 0,1 14,12A2,2 0 0,1 12,14A2,2 0 0,1 10,12A2,2 0 0,1 12,10M12,4A2,2 0 0,1 14,6A2,2 0 0,1 12,8A2,2 0 0,1 10,6A2,2 0 0,1 12,4Z"></path></svg></a></div></div><div class="review__rating"><div class="Stars" style="--rating: 4.0" aria-label="Rating"></div></div><div class="review__text"><p data-cr="text">@FlorBaires me pasó igual con el retiro, tarda pero llega. En general va bien, solo una vez se me congeló y se arregló actualizando. Cargué $4.000 con Mercado Pago y después retiré $5.600 al CVU.</p></div><div class="review__qna"><span data-t="qnaQuestion">Was this review helpful?</span><div class="review__true-false "><a class="btn-true" data-t="qnaYes">Yes</a><a class="btn-false" data-t="qnaNo">No</a></div></div></div><div class="review commentWrapper rev-extra" data-c-rev="7"><div class="review__top "><div class="review__img" style="width:auto;height:auto"><div class="rev-ava" data-init="V"><img src="./rev-1.webp" alt="" loading="lazy" onerror="var p=this.parentNode;p.removeChild(this);p.textContent=p.getAttribute(&quot;data-init&quot;)"></div></div><div class="review__name"><h3 data-cr="author">ValeSanIsidro</h3></div><div class="review__more-box"><a class="review__more" aria-label="More reviews"><svg class="icon-color" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M12,16A2,2 0 0,1 14,18A2,2 0 0,1 12,20A2,2 0 0,1 10,18A2,2 0 0,1 12,16M12,10A2,2 0 0,1 14,12A2,2 0 0,1 12,14A2,2 0 0,1 10,12A2,2 0 0,1 12,10M12,4A2,2 0 0,1 14,6A2,2 0 0,1 12,8A2,2 0 0,1 10,6A2,2 0 0,1 12,4Z"></path></svg></a></div></div><div class="review__rating"><div class="Stars" style="--rating: 5.0" aria-label="Rating"></div></div><div class="review__text"><p data-cr="text">Me gusta, es simple y no te marea. En Ice Fishing el retiro a Ualá me demoró unos 20-30 min, pero ok. Bonus piola, solo a veces se traba si estoy con 4G 😅</p></div><div class="review__qna"><span data-t="qnaQuestion">Was this review helpful?</span><div class="review__true-false "><a class="btn-true" data-t="qnaYes">Yes</a><a class="btn-false" data-t="qnaNo">No</a></div></div></div>
+                <a class="all-reviews c-grean stp" href="javascript:void(0);" aria-label="More reviews" data-t="showAll">Все отзывы</a></div>
+        </div>
+    </section>
+    <section id="footer" class="contacts"><div class="container"><div class="contacts__container"><div class="title__top "><div class="contacts__title title"><h2 data-t="contactDev">Contact the developer</h2></div><a class="contacts__more-btn more-btn rotate" aria-label="More Information"><svg class="icon-color" width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg></a></div><div class="contacts__block open"><ul class="contacts__list"><li><a href="https://Icefishing.com" class="site" target="_blank" rel="noopener nofollow"><span data-t="website">Website</span></a></li></ul></div></div></div></section>
+    
+        <style>
+  .app-comp__info-title {
+    width: 100%;
+    font-size: 30px;
+    line-height: 35px;
+    line-height: 1.2;
+  }
+
+  @media (max-width: 480px) {
+    .app-comp__info-title {
+      max-width: 240px;
+      font-size: 22px;
+      line-height: 24px;
+    }
+  }
+
+  @media (min-width: 320px) and (max-width: 840px) {
+    .app-comp__info-title {
+      font-weight: 500;
+    }
+  }
+
+  .app-comp__info-subtitle {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 10px;
+    cursor: pointer;
+  }
+
+  .app-comp__info-subtitle span {
+    display: inline-block;
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .app-comp__info-subtitle span:hover {
+    text-decoration: underline;
+  }
+
+  @media (min-width: 320px) and (max-width: 840px) {
+    .app-comp__info-subtitle span {
+      color: var(--accent);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .app-comp__info-subtitle {
+      padding-top: 5px;
+    }
+  }
+  .app-comp__mobile-info {
+    position: relative;
+    display: none;
+    justify-content: flex-start;
+  }
+
+  @media (max-width: 840px) {
+    .app-comp__mobile-info {
+      display: flex;
+      margin-top: 10px;
+    }
+  }
+
+  .app-comp__mobile-info-item {
+    align-items: center;
+    width: 33%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 110px;
+    height: 35px;
+    border-right: 1px solid #ddd;
+    padding-top: 1px;
+  }
+
+  .app-comp__mobile-info-item:last-of-type {
+    border-right: none;
+  }
+
+  .app-comp__mobile-info-icon {
+    display: flex;
+    align-items: center;
+    height: 20px;
+    font-weight: 500;
+    font-size: 14px;
+    color: #030303;
+  }
+
+  .app-comp__mobile-info-icon span {
+    line-height: 1;
+  }
+
+  .app-comp__mobile-info-rating {
+    display: flex;
+    align-items: center;
+    height: 20px;
+    font-weight: 500;
+    font-size: 14px;
+    color: var(--black-white);
+  }
+
+  .app-comp__mobile-info-rating span {
+    line-height: 13px;
+  }
+
+  .app-comp__mobile-info-rating svg {
+    flex-shrink: 0;
+    width: 17px;
+    height: 17px;
+  }
+
+  .app-comp__mobile-info-subtitle {
+    font-size: 12px;
+    color: #898989;
+    padding-top: 5px;
+  }
+
+  .app-comp__mobile-info-rate {
+    border: 1px solid var(--black-white);
+    font-size: 13px;
+    padding: 0 2px;
+    color: var(--black-white);
+  }
+
+  .sticky-header {
+    position: fixed;
+    top: 0;
+    left: 50%;
+    /* Fully above the viewport (+ shadow gap); avoids peek with overflow:visible parents / iframe preview */
+    transform: translate(-50%, calc(-100% - 40px));
+    width: 100%;
+    max-width: 991px;
+    height: fit-content;
+    z-index: 9;
+    background-color: var(--background);
+    padding: 20px;
+    line-height: 1;
+    border-radius: 0 0 15px 15px;
+    box-shadow: none;
+    font-size: 23px;
+    transition: transform 0.3s ease, opacity 0.3s ease, visibility 0.3s ease, box-shadow 0.3s ease, clip-path 0.3s ease;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    clip-path: inset(0 0 100% 0);
+  }
+
+  .sticky-header .top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .sticky-header .logo-section {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .sticky-header .logo-section .logo {
+    border-radius: 12px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .sticky-header .app-comp__mobile-info {
+    width: 100%;
+    min-width: unset;
+    height: fit-content;
+    transform: none;
+    margin-top: 20px;
+    margin-bottom: 0;
+    overflow: visible;
+    transform: unset !important;
+  }
+
+  .sticky-header .app-comp__mobile-info-item {
+    height: unset;
+    min-width: unset;
+    width: unset;
+    flex: 1;
+    border-right: none;
+  }
+
+  .sticky-header .app-comp__info-title {
+    color: #000000;
+    font-size: 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .sticky-header .app-comp__info-title-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+
+  .sticky-header .app-comp__info-title .verified-icon {
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .theme-dark .sticky-header .app-comp__info-title {
+    color: #FFFFFF;
+  }
+
+  .sticky-header .app-comp__info-title svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .sticky-header .app-comp__info-subtitle {
+    padding-top: 0;
+  }
+
+  .sticky-header .app-comp__info-subtitle span {
+    font-size: 14px;
+    color: #636266;
+    font-weight: 400;
+    overflow: hidden;
+    white-space: normal;
+  }
+
+  .sticky-header .install-button,
+  .sticky-header .install-button.active {
+    font-size: 14px;
+    line-height: 25px;
+    border-radius: 100px;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    max-width: 130px;
+    min-width: 105px;
+    width: unset;
+    background-color: #1357cd !important;
+    color: #FFFFFF !important;
+    margin: 0;
+    padding: 0 16px;
+  }
+
+  .sticky-header .install-button__text {
+    color: #FFFFFF !important;
+  }
+
+  .sticky-header-active {
+    transform: translate(-50%, 0) !important;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    clip-path: inset(0 0 0 0);
+    box-shadow:
+      0 3px 4px 0 var(--shadow-color),
+      0 3px 3px -2px var(--shadow-color),
+      0 1px 8px 0 var(--shadow-color);
+  }
+
+  .sticky-header .loader-percent__text {
+    display: none;
+  }
+
+  .sticky-header .program-btn {
+    width: unset !important;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  .theme-dark .sticky-header .app-comp__mobile-info-icon svg {
+    filter: invert();
+  }
+</style>
+<div class="sticky-header">
+  <div class="top-row">
+    <div class="logo-section">
+      <img class="logo" alt="App icon" src="./icon-192.png" width="60" height="60">
+      <div>
+        <div class="app-comp__info-title">
+          <span class="app-comp__info-title-text" data-c="app_name">Ice fishing AR</span>
+          
+
+    <svg class="verified-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M10.17 0.43C9.4-0.36 8.07 0 7.8 1.06L7.51 2.21C7.31 2.97 6.53 3.43 5.77 3.21L4.63 2.89C3.57 2.59 2.59 3.57 2.89 4.63L3.21 5.77C3.43 6.53 2.97 7.31 2.21 7.51L1.06 7.8C0 8.07-0.36 9.4 0.43 10.17L1.27 10.99C1.84 11.54 1.84 12.46 1.27 13.01L0.43 13.83C-0.36 14.6 0 15.93 1.06 16.2L2.21 16.49C2.97 16.69 3.43 17.47 3.21 18.23L2.89 19.37C2.59 20.43 3.57 21.41 4.63 21.11L5.77 20.79C6.53 20.57 7.31 21.03 7.51 21.79L7.8 22.94C8.07 24 9.4 24.36 10.17 23.57L10.99 22.73C11.54 22.16 12.46 22.16 13.01 22.73L13.83 23.57C14.6 24.36 15.93 24 16.2 22.94L16.49 21.79C16.69 21.03 17.47 20.57 18.23 20.79L19.37 21.11C20.43 21.41 21.41 20.43 21.11 19.37L20.79 18.23C20.57 17.47 21.03 16.69 21.79 16.49L22.94 16.2C24 15.93 24.36 14.6 23.57 13.83L22.73 13.01C22.16 12.46 22.16 11.54 22.73 10.99L23.57 10.17C24.36 9.4 24 8.07 22.94 7.8L21.79 7.51C21.03 7.31 20.57 6.53 20.79 5.77L21.11 4.63C21.41 3.57 20.43 2.59 19.37 2.89L18.23 3.21C17.47 3.43 16.69 2.97 16.49 2.21L16.2 1.06C15.93 0 14.6-0.36 13.83 0.43L13.01 1.27C12.46 1.84 11.54 1.84 10.99 1.27L10.17 0.43ZM16.74 9.64C17.1 9.22 17.04 8.58 16.62 8.23C16.19 7.88 15.56 7.93 15.2 8.36L10.83 13.61L8.59 11.74C8.16 11.39 7.53 11.44 7.18 11.87C6.82 12.3 6.88 12.93 7.31 13.28L10.32 15.79C10.74 16.15 11.37 16.09 11.73 15.66L16.74 9.64Z" fill="#01875f"></path></svg>               
+
+
+
+
+<style>
+    .verified-icon {
+        min-width: 20px;
+        min-height: 20px;
+    }
+</style>
+        </div>
+        <div class="app-comp__info-subtitle">
+          <span data-c="developer"> MyEdhulight- AzxMatrix </span><span data-c="category"> Gambling </span>
+        </div>
+      </div>
+    </div>
+    <style>
+    .install-button {
+        min-height: 36px;
+    }
+    .install-button__text {
+        white-space: nowrap;
+    }
+</style>
+
+
+    <button type="button" id="install-button" data-install="Установить" data-installing="Инициализация..." data-download="Загрузка..." data-open="Открыть" class="install-button app-comp__install-button" data-size="74.2 МБ">
+        <span class="install-button__text">Установить</span>
+        <div class="install-button__loader">
+    
+    
+</div>
+
+<style>
+.install-button__loader {
+    display: none;
+}
+</style>
+    </button>
+    <div class="loading">
+        <div class="progress_container">
+            <div class="progress_word">Загрузка...</div>
+            <div class="progress_graph">
+                <div class="runner"></div>
+            </div>
+        </div>
+    </div>
+
+<!---->
+<!--    <div class="program-btn">-->
+<!--        <div id="install-button" class="btn install-button program-install bg-grean">-->
+<!--            <span id="pr-install" class="pr-install">-->
+<!--                <span class="install-button__text">Установить</span>-->
+<!--                <div class="install-button__loader">
+    
+    
+</div>
+
+<style>
+.install-button__loader {
+    display: none;
+}
+</style>-->
+<!--            </span>-->
+<!--            <a class="pr-open" id="pr-open" aria-label="Open PWA Ice fishing AR" href="javascript:void(0);">Открыть</a>-->
+<!--        </div>-->
+<!--    </div>-->
+<!---->
+
+  </div>
+  <div class="bottom-row">
+    <div class="app-comp__mobile-info">
+      
+      <div class="app-comp__mobile-info-item">
+        <span class="app-comp__mobile-info-rating"><span> 4.7 </span><span class="app-comp__mobile-info-star">★</span></span><span class="app-comp__mobile-info-subtitle">
+          
+            <span data-t="rating">Оценка</span>
+          
+        </span>
+      </div>
+      <div class="app-comp__mobile-info-item">
+        
+        <span class="app-comp__mobile-info-icon">
+          <svg viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg" width="20">
+            <g transform="translate(21.552 22.5) rotate(180)">
+              <path transform="translate(7.552 7.652)" d="M.625,0h8.75A.68.68,0,0,1,10,.723a.68.68,0,0,1-.625.723H.625A.68.68,0,0,1,0,.723.68.68,0,0,1,.625,0Z" data-name="Path 288"></path>
+              <g transform="translate(17.552 20.797) rotate(180)">
+                <path d="M0,0H9.666V9.666H0Z" fill="none" data-name="Path 289"></path>
+                <path transform="translate(-4.408 -3.203)" d="M8.752,4.642V11.81L5.536,8.678a.677.677,0,0,0-.936,0,.627.627,0,0,0,0,.9l4.343,4.229a.669.669,0,0,0,.929,0l4.343-4.229a.627.627,0,0,0,0-.9.669.669,0,0,0-.929,0L10.07,11.81V4.642a.659.659,0,0,0-1.318,0Z" data-name="Path 290"></path>
+              </g>
+              <rect transform="translate(4.552 5.5)" width="16" height="16" rx="2" fill="none" stroke="#000" stroke-width="2" data-name="Rectangle 123"></rect>
+            </g></svg></span><span class="app-comp__mobile-info-subtitle" data-c="size_label"> 74.2 МБ </span>
+        
+      </div>
+      <div class="app-comp__mobile-info-item">
+        <span class="app-comp__mobile-info-icon">
+          
+          <div class="app-comp__mobile-info-rate" data-c="age_label">3+</div>
+        </span>
+        <span class="app-comp__mobile-info-subtitle"> <span data-t="age">Возраст</span> </span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function shouldShowStickyHeader(header) {
+    if (!header) return false;
+    const rect = header.getBoundingClientRect();
+    return rect.bottom <= 0;
+  }
+
+  function updateStickyHeader() {
+    const header = document.querySelector('.main-header');
+    const stickyHeader = document.querySelector('.sticky-header');
+    if (!header || !stickyHeader) return;
+
+    if (shouldShowStickyHeader(header)) {
+      stickyHeader.classList.add('sticky-header-active');
+    } else {
+      stickyHeader.classList.remove('sticky-header-active');
+    }
+  }
+
+  document.addEventListener('scroll', updateStickyHeader, { passive: true });
+  window.addEventListener('resize', updateStickyHeader, { passive: true });
+  document.addEventListener('DOMContentLoaded', updateStickyHeader);
+  updateStickyHeader();
+</script>
+
+    
+</div>
+
+
+    <script>
+      document.getElementById('_js').style.display = 'block';
+    </script>
+
+
+<style>
+.rev-ava{width:48px;height:48px;border-radius:50%;background:var(--progress-color);color:var(--color-darker);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:19px;overflow:hidden;flex:0 0 auto}
+.rev-ava img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.review.rev-extra{display:none}
+[dir="rtl"] .description__main-content,[dir="rtl"] .review__text,[dir="rtl"] .review__text p,[dir="rtl"] .review__name h3{text-align:right}
+[dir="rtl"] .review__top,[dir="rtl"] .app-comp__info-subtitle,[dir="rtl"] .program-info-first{flex-direction:row-reverse}
+.contacts__list li a.site:before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235f6368' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c2.5 2.5 2.5 15 0 18M12 3c-2.5 2.5-2.5 15 0 18'/%3E%3C/svg%3E") no-repeat center/contain}
+.contacts__list li a.email:before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235f6368' stroke-width='2'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='M3 7l9 6 9-6'/%3E%3C/svg%3E") no-repeat center/contain}
+.contacts__list li a.local:before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235f6368' stroke-width='2'%3E%3Cpath d='M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z'/%3E%3Ccircle cx='12' cy='10' r='2.5'/%3E%3C/svg%3E") no-repeat center/contain}
+/* Обвод-прогресс вокруг иконки при установке — делаем заметным:
+   без белого «диска» в центре, кольцо вписываем в блок иконки (66px),
+   обводку толще и цветом акцента (был почти-белый #EBEBEB и обрезалась). */
+.program-logo{overflow:visible!important}
+.program-logo .donut{width:60px!important;height:60px!important}
+.donut-hole{fill:transparent!important}
+.donut-ring{stroke:rgba(130,130,140,.35)!important;stroke-width:3!important}
+.donut-segment,.donut-segment-2{stroke:var(--accent)!important;stroke-width:3.4!important;stroke-linecap:round!important}
+</style>
+<script>
+(function(){
+  var I18N={"en":{"install":"Install","go":"Continue","open":"Open","installing":"Installing…","aboutApp":"About this app","ratingsReviews":"Ratings and reviews","readMore":"Read more","readLess":"Read less","reviews":"reviews","installs":"Installs","rating":"Rating","age":"Age","showAll":"See all reviews","iosTitle":"Add to Home Screen","iosStep1":"Tap the Share button below.","iosStep2":"Choose \u0022Add to Home Screen\u0022.","iosStep3":"Tap \u0022Add\u0022, then open the app.","iosGot":"Got it","foundHelpful":"people found this review helpful.","qnaQuestion":"Was this review helpful?","qnaYes":"Yes","qnaNo":"No","contactDev":"Contact the developer","website":"Website","email":"Email","address":"Address","outOf":"out of"},"ru":{"install":"Установить","go":"Перейти","open":"Открыть","installing":"Установка…","aboutApp":"Об этом приложении","ratingsReviews":"Оценки и отзывы","readMore":"Читать далее","readLess":"Свернуть","reviews":"отзывов","installs":"Установки","rating":"Оценка","age":"Возраст","showAll":"Все отзывы","iosTitle":"На экран «Домой»","iosStep1":"Нажмите «Поделиться» внизу.","iosStep2":"Выберите «На экран Домой».","iosStep3":"Нажмите «Добавить» и откройте приложение.","iosGot":"Понятно","foundHelpful":"человек посчитали этот отзыв полезным.","qnaQuestion":"Была ли эта информация полезна для вас?","qnaYes":"Да","qnaNo":"Нет","contactDev":"Связаться с разработчиком","website":"Веб-сайт","email":"Электронная почта","address":"Адрес","outOf":"из"},"uk":{"install":"Встановити","go":"Перейти","open":"Відкрити","installing":"Встановлення…","aboutApp":"Про застосунок","ratingsReviews":"Оцінки та відгуки","readMore":"Читати далі","readLess":"Згорнути","reviews":"відгуків","installs":"Встановлення","rating":"Оцінка","age":"Вік","showAll":"Усі відгуки","iosTitle":"На екран «Дім»","iosStep1":"Натисніть «Поділитися» внизу.","iosStep2":"Виберіть «На екран Дім».","iosStep3":"Натисніть «Додати» й відкрийте застосунок.","iosGot":"Зрозуміло","foundHelpful":"людей вважають цей відгук корисним.","qnaQuestion":"Чи була ця інформація корисною?","qnaYes":"Так","qnaNo":"Ні","contactDev":"Зв’язатися з розробником","website":"Веб-сайт","email":"Електронна пошта","address":"Адреса","outOf":"з"},"es":{"install":"Instalar","open":"Abrir","installing":"Instalando…","aboutApp":"Acerca de esta app","ratingsReviews":"Reseñas y valoraciones","readMore":"Leer más","readLess":"Leer menos","reviews":"reseñas","installs":"Instalaciones","rating":"Valoración","age":"Edad","showAll":"Ver todas las reseñas","iosTitle":"Añadir a inicio","iosStep1":"Toca el botón Compartir abajo.","iosStep2":"Elige \u0022Añadir a pantalla de inicio\u0022.","iosStep3":"Toca \u0022Añadir\u0022 y abre la app.","iosGot":"Entendido","foundHelpful":"personas encontraron útil esta reseña.","qnaQuestion":"¿Te ha resultado útil esta reseña?","qnaYes":"Sí","qnaNo":"No","contactDev":"Contactar con el desarrollador","website":"Sitio web","email":"Correo electrónico","address":"Dirección","outOf":"de"},"pt":{"install":"Instalar","open":"Abrir","installing":"Instalando…","aboutApp":"Sobre este app","ratingsReviews":"Classificações e avaliações","readMore":"Ler mais","readLess":"Ler menos","reviews":"avaliações","installs":"Instalações","rating":"Avaliação","age":"Idade","showAll":"Ver todas as avaliações","iosTitle":"Adicionar à tela inicial","iosStep1":"Toque no botão Compartilhar abaixo.","iosStep2":"Escolha \u0022Adicionar à Tela de Início\u0022.","iosStep3":"Toque em \u0022Adicionar\u0022 e abra o app.","iosGot":"Entendi","foundHelpful":"pessoas acharam esta avaliação útil.","qnaQuestion":"Esta avaliação foi útil?","qnaYes":"Sim","qnaNo":"Não","contactDev":"Contactar o desenvolvedor","website":"Site","email":"E-mail","address":"Endereço","outOf":"de"},"de":{"install":"Installieren","open":"Öffnen","installing":"Wird installiert…","aboutApp":"Über diese App","ratingsReviews":"Rezensionen und Bewertungen","readMore":"Mehr ansehen","readLess":"Weniger","reviews":"Rezensionen","installs":"Installationen","rating":"Bewertung","age":"Alter","showAll":"Alle Rezensionen ansehen","iosTitle":"Zum Home-Bildschirm","iosStep1":"Tippe unten auf „Teilen“.","iosStep2":"Wähle „Zum Home-Bildschirm“.","iosStep3":"Tippe „Hinzufügen“ und öffne die App.","iosGot":"Verstanden","foundHelpful":"Personen fanden diese Rezension hilfreich.","qnaQuestion":"War diese Rezension hilfreich?","qnaYes":"Ja","qnaNo":"Nein","contactDev":"Entwickler kontaktieren","website":"Website","email":"E-Mail","address":"Adresse","outOf":"von"},"fr":{"install":"Installer","open":"Ouvrir","installing":"Installation…","aboutApp":"À propos de cette appli","ratingsReviews":"Notes et avis","readMore":"En savoir plus","readLess":"Réduire","reviews":"avis","installs":"Installations","rating":"Note","age":"Âge","showAll":"Voir tous les avis","iosTitle":"Ajouter à l\u0027accueil","iosStep1":"Touchez le bouton Partager ci-dessous.","iosStep2":"Choisissez « Sur l\u0027écran d\u0027accueil ».","iosStep3":"Touchez « Ajouter » puis ouvrez l\u0027appli.","iosGot":"Compris","foundHelpful":"personnes ont trouvé cet avis utile.","qnaQuestion":"Cet avis vous a-t-il été utile ?","qnaYes":"Oui","qnaNo":"Non","contactDev":"Contacter le développeur","website":"Site Web","email":"E-mail","address":"Adresse","outOf":"sur"},"pl":{"install":"Zainstaluj","open":"Otwórz","installing":"Instalowanie…","aboutApp":"O aplikacji","ratingsReviews":"Oceny i recenzje","readMore":"Czytaj więcej","readLess":"Zwiń","reviews":"recenzji","installs":"Instalacje","rating":"Ocena","age":"Wiek","showAll":"Zobacz wszystkie recenzje","iosTitle":"Dodaj do ekranu głównego","iosStep1":"Naciśnij przycisk Udostępnij poniżej.","iosStep2":"Wybierz \u0022Do ekranu początkowego\u0022.","iosStep3":"Naciśnij \u0022Dodaj\u0022 i otwórz aplikację.","iosGot":"Rozumiem","foundHelpful":"osób uznało tę recenzję za pomocną.","qnaQuestion":"Czy ta recenzja była pomocna?","qnaYes":"Tak","qnaNo":"Nie","contactDev":"Skontaktuj się z deweloperem","website":"Witryna","email":"E-mail","address":"Adres","outOf":"z"},"hi":{"install":"इंस्टॉल करें","open":"खोलें","installing":"इंस्टॉल हो रहा है…","aboutApp":"इस ऐप के बारे में","ratingsReviews":"रेटिंग और समीक्षाएँ","readMore":"और पढ़ें","readLess":"कम करें","reviews":"समीक्षाएँ","installs":"इंस्टॉल","rating":"रेटिंग","age":"आयु","showAll":"सभी समीक्षाएँ देखें","iosTitle":"होम स्क्रीन में जोड़ें","iosStep1":"नीचे शेयर बटन दबाएँ।","iosStep2":"\u0022होम स्क्रीन में जोड़ें\u0022 चुनें।","iosStep3":"\u0022जोड़ें\u0022 दबाएँ, फिर ऐप खोलें।","iosGot":"ठीक है","foundHelpful":"लोगों को यह समीक्षा उपयोगी लगी.","qnaQuestion":"क्या यह समीक्षा उपयोगी थी?","qnaYes":"हाँ","qnaNo":"नहीं","contactDev":"डेवलपर से संपर्क करें","website":"वेबसाइट","email":"ईमेल","address":"पता","outOf":"में से"},"id":{"install":"Instal","open":"Buka","installing":"Menginstal…","aboutApp":"Tentang aplikasi ini","ratingsReviews":"Rating dan ulasan","readMore":"Baca selengkapnya","readLess":"Ciutkan","reviews":"ulasan","installs":"Pemasangan","rating":"Rating","age":"Usia","showAll":"Lihat semua ulasan","iosTitle":"Tambahkan ke Layar Utama","iosStep1":"Ketuk tombol Bagikan di bawah.","iosStep2":"Pilih \u0022Ke Layar Utama\u0022.","iosStep3":"Ketuk \u0022Tambah\u0022, lalu buka aplikasi.","iosGot":"Mengerti","foundHelpful":"orang merasa ulasan ini bermanfaat.","qnaQuestion":"Apakah ulasan ini bermanfaat?","qnaYes":"Ya","qnaNo":"Tidak","contactDev":"Hubungi pengembang","website":"Situs web","email":"Email","address":"Alamat","outOf":"dari"},"tr":{"install":"Yükle","open":"Aç","installing":"Yükleniyor…","aboutApp":"Bu uygulama hakkında","ratingsReviews":"Puanlar ve yorumlar","readMore":"Daha fazla","readLess":"Daralt","reviews":"yorum","installs":"Yükleme","rating":"Puan","age":"Yaş","showAll":"Tüm yorumları gör","iosTitle":"Ana Ekrana Ekle","iosStep1":"Aşağıdaki Paylaş düğmesine dokunun.","iosStep2":"\u0022Ana Ekrana Ekle\u0022 seçin.","iosStep3":"\u0022Ekle\u0022 ye dokunun, sonra uygulamayı açın.","iosGot":"Anladım","foundHelpful":"kişi bu yorumu yararlı buldu.","qnaQuestion":"Bu yorum yararlı oldu mu?","qnaYes":"Evet","qnaNo":"Hayır","contactDev":"Geliştiriciyle iletişime geç","website":"Web sitesi","email":"E-posta","address":"Adres","outOf":"üzerinden"},"ar":{"install":"تثبيت","open":"فتح","installing":"جارٍ التثبيت…","aboutApp":"حول هذا التطبيق","ratingsReviews":"التقييمات والمراجعات","readMore":"قراءة المزيد","readLess":"عرض أقل","reviews":"مراجعة","installs":"التثبيتات","rating":"التقييم","age":"العمر","showAll":"عرض كل المراجعات","iosTitle":"أضف إلى الشاشة الرئيسية","iosStep1":"اضغط زر المشاركة بالأسفل.","iosStep2":"اختر \u0022أضف إلى الشاشة الرئيسية\u0022.","iosStep3":"اضغط \u0022إضافة\u0022 ثم افتح التطبيق.","iosGot":"حسناً","foundHelpful":"شخصًا وجدوا هذه المراجعة مفيدة.","qnaQuestion":"هل كانت هذه المراجعة مفيدة؟","qnaYes":"نعم","qnaNo":"لا","contactDev":"التواصل مع المطور","website":"الموقع الإلكتروني","email":"البريد الإلكتروني","address":"العنوان","outOf":"من"}}, MATCH=0, ROLE="lead", OFFER="", INSTALL="https://cloakingflow.com/pwa-install";
+  // GO — резолв блэка по click_id на нашем домене: адрес блэка не вшит в
+  // файлы, одна витрина обслуживает любые кампании. Только у роли lead.
+  var GO="https://cloakingflow.com/pwa-go";
+  // Мультиязычный контент: паки по языкам, код базового (уже напечатан
+  // сервером) и конфиг сопоставления (RTL + псевдонимы, как в PwaLanguages).
+  var CONTENT={"es":{"app_name":"Ice fishing AR","developer":"MyEdhulight- AzxMatrix","category":"Gambling","description":"🎰❄️ Ice Fishing llegó a AR para llevarte el casino online directo al bolsillo: giros rápidos, premios que pican fuerte y una experiencia súper fluida para jugar cuando quieras.\r\n\r\n🧊 ¿Listo para “pescar” grandes ganancias? En Ice Fishing encontrarás entretenimiento de casino con partidas dinámicas, efectos increíbles y un lobby pensado para que encuentres tu juego en segundos.\r\n\r\n💳 Depósitos y retiros sin vueltas (métodos populares):\r\n✅ Mercado Pago\r\n✅ Transferencia bancaria\r\n✅ Tarjetas Visa \/ Mastercard\r\n✅ Billeteras digitales\r\n\r\n⚡ Lo que te va a enganchar:\r\n🎲 Juegos de casino online con acción inmediata\r\n🎯 Promos y bonos que aparecen seguido\r\n🔒 Pagos seguros y confirmaciones rápidas\r\n📲 Interfaz simple, moderna y veloz\r\n\r\n🎁 Abrí Ice Fishing, cargá saldo en minutos y empezá a jugar hoy mismo. ❄️💰","size_label":"74.2 МБ","installs_label":"10 000+","age_label":"3+","dev_address":"","reviews":[{"author":"NicoRamos","text":"Cargué $5.000 con Mercado Pago, me dieron giros gratis y saqué $12.400. Retiro a Brubank en 10 min 🔥","rating":5,"helpful":84,"avatar":""},{"author":"MatiCordoba","text":"Ice Fishing me sorprendió. Depósito con Ualá ok, el bono del 100% cayó al toque y ya retiré $8.000 a mi CVU. Fácil de usar 👌","rating":5,"helpful":51,"avatar":""},{"author":"FlorBaires","text":"Está buena para tirar unos giros cuando estoy al pedo. Retiré $3.500 a Mercado Pago, tardó como 1 hora pero llegó. Le falta un poquito de info de movimientos, igual cumple 🙂","rating":5,"helpful":37,"avatar":""},{"author":"Lucho_87","text":"Buenísima. Metí $2.000 desde Banco Nación y en la noche ya estaba cobrando $6.700. Las promos de giros gratis suman 😄","rating":4,"helpful":0,"avatar":""},{"author":"TomiMza","text":"La app está bien y paga. Cargué $10.000 por Transferencia (BBVA) y retiré $14.200 sin vueltas. Solo me gustaría más filtros en el historial y que guarde mejor la última sección 👍","rating":5,"helpful":0,"avatar":""},{"author":"GabyRosario","text":"Ice Fishing es re práctica. Deposité $3.000 con Prex, me tiró un bonus y terminé retirando $9.100 a MP. Cero drama hasta ahora 😎","rating":5,"helpful":0,"avatar":""},{"author":"FedeLP","text":"@FlorBaires me pasó igual con el retiro, tarda pero llega. En general va bien, solo una vez se me congeló y se arregló actualizando. Cargué $4.000 con Mercado Pago y después retiré $5.600 al CVU.","rating":4,"helpful":0,"avatar":""},{"author":"ValeSanIsidro","text":"Me gusta, es simple y no te marea. En Ice Fishing el retiro a Ualá me demoró unos 20-30 min, pero ok. Bonus piola, solo a veces se traba si estoy con 4G 😅","rating":5,"helpful":0,"avatar":"rev-1.webp"}]}}, BASE="es", LCFG={"rtl":["ar","he","fa","ur","ps","sd","ug","yi","dv"],"aliases":{"iw":"he","ji":"yi","in":"id","mo":"ro","jw":"jv","sh":"sr","fil":"tl"}};
+  // ROLE: 'lead' — кнопка «Перейти» ведёт на блэк (OFFER); 'moderator' —
+  // кнопка мёртвая (страница-заглушка). Установки нет.
+
+  // Тема устройства (их CSS держит обе темы классами; выбираем одну).
+  function applyTheme(){
+    if(!MATCH) return;
+    var dark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.body.classList.toggle('theme-dark',!!dark);
+    document.body.classList.toggle('theme-light',!dark);
+  }
+  applyTheme();
+  if(MATCH&&window.matchMedia){ try{ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme); }catch(e){} }
+
+  // Код языка посетителя — как на сервере (PwaLanguages::packCode): нижний
+  // регистр, часть до дефиса, псевдонимы (iw→he, in→id, fil→tl…). Прежний
+  // slice(0,2) ломался на fil-PH → «fi» (финский), поэтому берём код целиком.
+  function packCode(nav){
+    var p=((nav||'')+'').toLowerCase().split('-')[0].replace(/[^a-z]/g,'');
+    return (LCFG&&LCFG.aliases&&LCFG.aliases[p])||p;
+  }
+  var lang=packCode(navigator.language)||BASE||'en';
+
+  // UI-подписи (data-t) — по встроенному словарю; вне 12 языков откат на en.
+  var dict=I18N[lang]||I18N.en;
+  function t(k){ return (dict&&dict[k])||I18N.en[k]||''; }
+  document.documentElement.lang=lang;
+  document.documentElement.dir=(LCFG&&LCFG.rtl&&LCFG.rtl.indexOf(lang)>=0)?'rtl':'ltr';
+  [].forEach.call(document.querySelectorAll('[data-t]'),function(el){ var v=t(el.getAttribute('data-t')); if(v) el.textContent=v; });
+
+  // Контент клиента. Базовый язык уже напечатан сервером. Если посетитель
+  // говорит на языке, который клиент ЗАПОЛНИЛ (есть в CONTENT и это не база) —
+  // подменяем текст его переводом. Иначе оставляем базу, а ниже пробуем
+  // автоперевод как ЗАПАС (только для незаполненных языков).
+  var filled = !!(CONTENT && CONTENT[lang]) && lang!==BASE;
+  function esc(s){ return (''+s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function applyContent(c){
+    [].forEach.call(document.querySelectorAll('[data-c]'),function(el){
+      var k=el.getAttribute('data-c');
+      if(c[k]==null||c[k]==='') return;
+      if(k==='description'){ el.innerHTML=esc(c[k]).replace(/\n/g,'<br>'); }
+      else { el.textContent=c[k]; }
+    });
+    var list=c.reviews||[];
+    [].forEach.call(document.querySelectorAll('[data-c-rev]'),function(row){
+      var i=parseInt(row.getAttribute('data-c-rev'),10), r=list[i];
+      if(!r) return;
+      var au=row.querySelector('[data-cr="author"]'); if(au&&r.author) au.textContent=r.author;
+      var tx=row.querySelector('[data-cr="text"]');   if(tx&&r.text!=null) tx.textContent=r.text;
+    });
+    // Строка адреса скрыта сервером при пустом базовом адресе — раскрываем её,
+    // если у языка адрес есть (иначе оставляем скрытой).
+    var arow=document.querySelector('[data-c-row="addr"]');
+    if(arow){ var a=c.dev_address; arow.hidden=!(a&&(''+a).trim()); }
+  }
+  if(filled){ try{ applyContent(CONTENT[lang]); }catch(e){} }
+
+  // Подпись кнопки: лид — «Перейти», модератор — «Установить».
+  var labelMain=(ROLE==='lead')?t('go'):t('install'), labelBusy=t('installing');
+  function setLabel(txt){ [].forEach.call(document.querySelectorAll('.install-button .install-button__text'),function(x){ x.textContent=txt; }); }
+  setLabel(labelMain);
+
+  // Описание: свернуть/развернуть.
+  (function(){
+    var btn=document.getElementById('expand-button'), text=document.getElementById('text'),
+        shadow=document.querySelector('.description .shadow');
+    if(!btn||!text) return;
+    var more=t('readMore'), less=t('readLess');
+    function collapse(){ text.classList.add('collapsed'); if(shadow) shadow.style.display=''; btn.textContent=more; }
+    function expand(){ text.classList.remove('collapsed'); if(shadow) shadow.style.display='none'; btn.textContent=less; }
+    collapse();
+    btn.addEventListener('click',function(){ text.classList.contains('collapsed')?expand():collapse(); });
+  })();
+
+  // Все отзывы.
+  (function(){
+    var link=document.querySelector('.all-reviews');
+    if(!link) return;
+    var extra=document.querySelectorAll('.review.rev-extra');
+    if(!extra.length){ link.style.display='none'; return; }
+    link.addEventListener('click',function(e){
+      e.preventDefault();
+      [].forEach.call(extra,function(r){ r.hidden=false; r.classList.remove('rev-extra'); });
+      link.style.display='none';
+    });
+  })();
+
+  // Контакты разработчика: аккордеон.
+  (function(){
+    var btn=document.querySelector('.contacts__more-btn'), block=document.querySelector('.contacts__block');
+    if(!btn||!block) return;
+    btn.addEventListener('click',function(){ block.classList.toggle('open'); btn.classList.toggle('rotate'); });
+  })();
+
+  // Переход на блэк (только у витрины лида). Метки клика роутер пронёс
+  // в адрес: `cf` → это наш click_id, подставляем его в макрос {click_id}
+  // оффера; остальные метки (gclid, sub1..) добавляем параметрами; чужие
+  // неподставленные макросы вырезаем, чтобы не уехали буквой.
+  // Запасная сборка блэка в браузере — только если наш /pwa-go недоступен.
+  // Совпадает со старым поведением: адрес берётся из вшитого OFFER.
+  function fallbackBlack(cf, params){
+    if(!OFFER){ return; }
+    if(INSTALL&&cf){ try{ var pu=INSTALL+'?cf='+encodeURIComponent(cf); if(navigator.sendBeacon){navigator.sendBeacon(pu);}else{(new Image()).src=pu;} }catch(e){} }
+    var url=OFFER.replace(/\{click_id\}/g, encodeURIComponent(cf));
+    url=url.replace(/\{[a-z0-9_]+\}/gi,'');
+    var extra=[];
+    for(var i=0;i<params.length;i++){ extra.push(params[i]); }
+    if(extra.length){ url += (url.indexOf('?')===-1?'?':'&') + extra.join('&'); }
+    location.href=url;
+  }
+
+  function gotoOffer(){
+    if(ROLE!=='lead'){ return; }
+    var p=null; try{ p=new URLSearchParams(location.search); }catch(e){}
+    var cf=p?(p.get('cf')||''):'';
+
+    // Метки визита форвардим нашему резолверу и запасной сборке.
+    var fwd=[];
+    if(p){ p.forEach(function(v,k){ if(k!=='cf'&&k!=='pwa'&&k!=='c'&&k!=='campaign'){ fwd.push(encodeURIComponent(k)+'='+encodeURIComponent(v)); } }); }
+
+    // Основной путь: адрес блэка собирает СЕРВЕР по click_id (актуальный
+    // оффер кампании, метки и защита от подмены — как на обычном потоке).
+    if(GO&&cf){
+      var go=GO+'?cf='+encodeURIComponent(cf)+(fwd.length?'&'+fwd.join('&'):'');
+      var done=false;
+      var to=setTimeout(function(){ if(!done){ done=true; fallbackBlack(cf, fwd); } }, 5000);
+      try{
+        fetch(go,{cache:'no-store'}).then(function(r){ return r.json(); }).then(function(d){
+          if(done) return; done=true; clearTimeout(to);
+          if(d&&d.url){ location.href=d.url; } else { fallbackBlack(cf, fwd); }
+        }).catch(function(){ if(done) return; done=true; clearTimeout(to); fallbackBlack(cf, fwd); });
+      }catch(e){ if(!done){ done=true; clearTimeout(to); fallbackBlack(cf, fwd); } }
+      return;
+    }
+
+    fallbackBlack(cf, fwd);
+  }
+
+  var ua=navigator.userAgent||'';
+  var isIOS=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  var busy=false;
+
+  // Android/десктоп: кольцо-прогресс ВОКРУГ главной иконки (их .showbox/.donut).
+  var iconImg=document.getElementById('logotype'),
+      showbox=document.querySelector('.showbox'),
+      svgItem=document.querySelector('.svg-item'),
+      loaderSpin=document.querySelector('.loader'),
+      donutSeg=document.querySelector('.donut-segment-2');
+  function donutReset(){
+    if(iconImg) iconImg.classList.remove('transform');
+    if(showbox) showbox.style.opacity='0';
+    if(svgItem) svgItem.classList.add('none');
+    if(loaderSpin) loaderSpin.style.display='';
+    if(donutSeg) donutSeg.setAttribute('stroke-dasharray','0,100');
+    setLabel(labelMain); busy=false;
+  }
+  function donutPlay(then){
+    if(busy) return; busy=true; setLabel(labelBusy);
+    if(iconImg) iconImg.classList.add('transform');
+    if(showbox) showbox.style.opacity='1';
+    if(loaderSpin) loaderSpin.style.display='none';
+    if(svgItem) svgItem.classList.remove('none');
+    var p=0, iv=setInterval(function(){
+      p+=Math.random()*15+8; if(p>100) p=100;
+      if(donutSeg) donutSeg.setAttribute('stroke-dasharray', p+',100');
+      if(p>=100){ clearInterval(iv); setTimeout(then,380); }
+    },150);
+  }
+
+  // iOS: кнопка превращается в круговой прогресс (стиль App Store).
+  var IOS_RING='<svg class="ib-ring" viewBox="0 0 36 36"><circle class="ib-track" cx="18" cy="18" r="15.9" fill="none"></circle><circle class="ib-arc" cx="18" cy="18" r="15.9" fill="none" stroke-dasharray="0,100" transform="rotate(-90 18 18)"></circle><rect class="ib-stop" x="12.5" y="12.5" width="11" height="11" rx="2"></rect></svg>';
+  function iosReset(){
+    [].forEach.call(document.querySelectorAll('.install-button'),function(b){
+      b.classList.remove('installing'); b.innerHTML='<span class="install-button__text">'+labelMain+'</span>';
+    });
+    busy=false;
+  }
+  function iosPlay(then){
+    if(busy) return; busy=true;
+    [].forEach.call(document.querySelectorAll('.install-button'),function(b){ b.classList.add('installing'); b.innerHTML=IOS_RING; });
+    var arcs=document.querySelectorAll('.ib-arc');
+    var p=0, iv=setInterval(function(){
+      p+=Math.random()*13+7; if(p>100) p=100;
+      [].forEach.call(arcs,function(a){ a.setAttribute('stroke-dasharray', p+',100'); });
+      if(p>=100){ clearInterval(iv); setTimeout(then,300); }
+    },150);
+  }
+
+  // По нажатию: играем анимацию, затем — лид уходит на блэк, модератор
+  // просто сбрасывает кнопку (мёртвая, «не сработало»).
+  function trigger(){
+    var done = (ROLE==='lead') ? gotoOffer : (isIOS?iosReset:donutReset);
+    if(isIOS){ iosPlay(done); } else { donutPlay(done); }
+  }
+  [].forEach.call(document.querySelectorAll('.install-button, .tap-overlay'),function(b){
+    b.addEventListener('click',function(e){ e.preventDefault(); trigger(); });
+  });
+
+  // Автоперевод-ЗАПАС: только когда язык НЕ заполнен клиентом (иначе показан
+  // его текст) и это не база и не английский. Best-effort, тихо падает.
+  if(!filled && lang!==BASE && lang!=='en'){ setTimeout(function(){ translate(lang); },400); }
+  function translate(tl){
+    var nodes=[], scopes=document.querySelectorAll('.description__main-content, .ios-desc, .review__text');
+    [].forEach.call(scopes,function(sc){
+      var w=document.createTreeWalker(sc,NodeFilter.SHOW_TEXT,null), n;
+      while(n=w.nextNode()){ var s=(n.nodeValue||'').trim(); if(s.length>=2&&!/^[\d\s.,+%–-]+$/.test(s)) nodes.push(n); }
+    });
+    nodes.slice(0,80).forEach(function(node){
+      var src=node.nodeValue;
+      tr(src.trim(),tl).then(function(o){ if(o) node.nodeValue=src.replace(src.trim(),o); }).catch(function(){});
+    });
+  }
+  function tr(text,tl){
+    var u='https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl='+encodeURIComponent(tl)+'&dt=t&q='+encodeURIComponent(text);
+    return fetch(u).then(function(r){ return r.ok?r.json():null; }).then(function(j){ if(!j||!j[0]) return null; return j[0].map(function(x){return x[0];}).join(''); });
+  }
+})();
+</script>
+<style>
+.program__images a.shot{cursor:zoom-in}
+.program__images a.shot img{height:255px;width:auto}
+.program__images a.shot--wide img{height:auto;width:min(88vw,520px)}
+.pwa-lb{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;touch-action:none}
+.pwa-lb.on{display:flex}
+.pwa-lb img{max-width:94vw;max-height:90vh;object-fit:contain;border-radius:8px;-webkit-user-drag:none;user-select:none}
+.pwa-lb-x{position:absolute;top:14px;right:16px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:26px;line-height:1;cursor:pointer}
+.pwa-lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:64px;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:30px;line-height:1;cursor:pointer;border-radius:8px}
+.pwa-lb-prev{left:10px}.pwa-lb-next{right:10px}
+.pwa-lb-count{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);color:#fff;font-size:13px;opacity:.8}
+@media(max-width:700px){.pwa-lb-nav{display:none}}
+</style>
+<div class="pwa-lb" id="pwaLb" hidden>
+<button class="pwa-lb-x" type="button" aria-label="Close">&times;</button>
+<button class="pwa-lb-nav pwa-lb-prev" type="button" aria-label="Previous">&#8249;</button>
+<img alt="">
+<button class="pwa-lb-nav pwa-lb-next" type="button" aria-label="Next">&#8250;</button>
+<div class="pwa-lb-count"></div>
+</div>
+<script>
+(function(){
+  var shots=[].slice.call(document.querySelectorAll('a.shot[data-full]'));
+  if(!shots.length)return;
+  var srcs=shots.map(function(a){return a.getAttribute('data-full');});
+  var lb=document.getElementById('pwaLb'),img=lb.querySelector('img'),cnt=lb.querySelector('.pwa-lb-count'),i=0;
+  function show(n){i=(n+srcs.length)%srcs.length;img.src=srcs[i];cnt.textContent=(i+1)+' / '+srcs.length;}
+  function open(n){show(n);lb.hidden=false;lb.classList.add('on');document.body.style.overflow='hidden';}
+  function close(){lb.classList.remove('on');lb.hidden=true;document.body.style.overflow='';img.src='';}
+  shots.forEach(function(a,n){a.addEventListener('click',function(e){e.preventDefault();open(n);});});
+  lb.querySelector('.pwa-lb-x').addEventListener('click',close);
+  lb.querySelector('.pwa-lb-prev').addEventListener('click',function(e){e.stopPropagation();show(i-1);});
+  lb.querySelector('.pwa-lb-next').addEventListener('click',function(e){e.stopPropagation();show(i+1);});
+  lb.addEventListener('click',function(e){if(e.target===lb)close();});
+  document.addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='Escape')close();else if(e.key==='ArrowLeft')show(i-1);else if(e.key==='ArrowRight')show(i+1);});
+  var x0=null;
+  lb.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+  lb.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(i+(dx<0?1:-1));x0=null;});
+})();
+</script></body></html>

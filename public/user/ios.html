@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#01875f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ice fishing AR">
+<title>Ice fishing AR</title>
+<link rel="apple-touch-icon" sizes="180x180" href="./icon-192.png">
+<style>.theme-light{--accent:#01875f;--button-text:#fff;--background:#ffffff}</style>
+<style>
+.theme-light{--bg:#fff;--ink:#1d1d1f;--dim:#86868b;--line:#e5e5ea;--surf:#f2f2f7;--accent:#1357cd;--button-text:#fff;--star:#ff9500;--star-off:#d7d7dc}
+.theme-dark{--bg:#000;--ink:#f5f5f7;--dim:#8d8d93;--line:#2c2c2e;--surf:#1c1c1e;--accent:#4c9aff;--button-text:#fff;--star:#ff9f0a;--star-off:#3a3a3c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);
+     font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,system-ui,sans-serif;
+     -webkit-font-smoothing:antialiased}
+.ios-wrap{max-width:640px;margin:0 auto;padding:0 20px 48px}
+.ios-top{display:flex;align-items:center;gap:16px;height:52px}
+.ios-top .sp{flex:1}
+.ios-top svg{width:22px;height:22px;fill:var(--accent)}
+.ios-head{display:flex;gap:16px;padding:8px 0 4px}
+.ios-icon{width:110px;height:110px;border-radius:24px;flex:0 0 auto;
+          box-shadow:0 1px 4px rgba(0,0,0,.12);border:.5px solid var(--line)}
+.ios-head-main{min-width:0;display:flex;flex-direction:column}
+.ios-name{font:700 22px/1.15 -apple-system,"SF Pro Display",system-ui,sans-serif;margin:0 0 3px;
+          display:flex;align-items:flex-start;gap:6px}
+.ios-dev{color:var(--accent);font-size:14px;line-height:1.3}
+.ios-sub{color:var(--dim);font-size:12px;margin-top:2px}
+.ios-actions{margin-top:auto;display:flex;align-items:center;justify-content:space-between;padding-top:12px}
+.install-button{border:0;background:var(--accent);color:var(--button-text);
+        font:700 15px/1 -apple-system,system-ui,sans-serif;padding:8px 24px;border-radius:100px;
+        cursor:pointer;min-width:92px;position:relative;overflow:hidden}
+.install-button:active{opacity:.85}
+.install-button__text{position:relative;z-index:2}
+.install-button.installing{width:46px;min-width:46px;height:46px;padding:0;border-radius:50%;
+        background:var(--surf);display:inline-flex;align-items:center;justify-content:center}
+.ib-ring{width:42px;height:42px}
+.ib-track{stroke:var(--line);stroke-width:2.4}
+.ib-arc{stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;transition:stroke-dasharray .15s linear}
+.ib-stop{fill:var(--accent)}
+.loading{display:none;height:3px;background:var(--line);border-radius:3px;margin-top:8px;overflow:hidden}
+.runner{width:0;height:100%;background:var(--accent)}
+.ios-metrics{display:flex;border-top:.5px solid var(--line);border-bottom:.5px solid var(--line);
+             margin-top:18px;padding:14px 0}
+.ios-metric{flex:1;text-align:center;position:relative;padding:0 4px}
+.ios-metric+.ios-metric::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);
+             height:70%;width:.5px;background:var(--line)}
+.ios-metric-label{font-size:11px;font-weight:600;letter-spacing:.3px;text-transform:uppercase;color:var(--dim)}
+.ios-metric-val{font:700 18px/1.1 -apple-system,system-ui,sans-serif;margin-top:6px;color:var(--dim)}
+.ios-metric-sub{font-size:11px;color:var(--dim);margin-top:3px}
+.ios-metric .Stars{margin-top:4px}
+.ios-shots{display:flex;gap:12px;overflow-x:auto;padding:22px 0 6px;
+           scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.ios-shots::-webkit-scrollbar{display:none}
+.ios-shots a{flex:0 0 auto;scroll-snap-align:start}
+.ios-shots img{height:440px;border-radius:16px;border:.5px solid var(--line);display:block}
+.ios-sec{padding:22px 0 0;border-top:.5px solid var(--line);margin-top:22px}
+.ios-sec:first-of-type{border-top:0;margin-top:0}
+.ios-sec h2{font:700 22px/1.2 -apple-system,"SF Pro Display",system-ui,sans-serif;margin:0 0 12px}
+.description{position:relative}
+.ios-desc{color:var(--ink);margin:0;white-space:pre-line;font-size:15px;line-height:1.5}
+.ios-desc.collapsed{max-height:6.4em;overflow:hidden}
+.shadow{position:absolute;left:0;bottom:0;height:52px;width:100%;pointer-events:none;
+        background:linear-gradient(180deg,transparent,var(--bg))}
+#expand-button{margin-top:8px;border:0;background:none;color:var(--accent);
+        font:600 15px -apple-system,system-ui,sans-serif;cursor:pointer;padding:0}
+.ios-cat{margin-top:16px;color:var(--dim);font-size:13px}
+.ios-cat b{color:var(--ink);font-weight:600}
+.ios-rr{display:flex;gap:26px;align-items:flex-start;margin-bottom:10px}
+.ios-rr-left{flex:0 0 auto}
+.ios-rr-num{font:800 66px/1 -apple-system,"SF Pro Display",system-ui,sans-serif;letter-spacing:-2px}
+.ios-rr-of{color:var(--dim);font-size:13px;margin-top:2px}
+.ios-rr-bars{flex:1;padding-top:6px}
+.ios-bar-row{display:flex;align-items:center;gap:8px;margin:1px 0}
+.ios-bar-stars{flex:0 0 auto}.ios-bar-stars svg{width:9px;height:9px}
+.ios-bar{flex:1;height:6px;border-radius:6px;background:var(--line);overflow:hidden}
+.ios-bar-fill{display:block;height:100%;background:var(--dim);border-radius:6px}
+.ios-rr-count{text-align:right;color:var(--dim);font-size:13px;margin-top:2px}
+.Stars{--pct:calc(var(--rating,5) / 5 * 100%);display:inline-flex;position:relative;
+       font-size:13px;line-height:1;letter-spacing:1px;white-space:nowrap}
+.Stars::before{content:"★★★★★";color:var(--star-off)}
+.Stars::after{content:"★★★★★";color:var(--star);position:absolute;left:0;top:0;
+       width:var(--pct);overflow:hidden}
+.revs,.ios-revs{margin-top:4px}
+.review{padding:16px 0;border-top:.5px solid var(--line)}
+.review:first-child{border-top:0}
+.review__top{display:flex;align-items:center;gap:10px}
+.rev-ava{width:34px;height:34px;border-radius:50%;background:var(--surf);color:var(--dim);
+        display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;flex:0 0 auto}
+.review__name h3{margin:0;font-size:14px;font-weight:600}
+.review__more-box{margin-left:auto}.review__more svg{width:20px;height:20px;fill:var(--dim)}
+.review__rating{margin:8px 0 4px}.review__rating .Stars{font-size:12px}
+.review-date{color:var(--dim);font-size:12px;margin-left:8px}
+.review__text{margin:0;color:var(--ink);font-size:14px;line-height:1.5}
+.review__text p{margin:0}
+.review__likes{margin-top:10px;color:var(--dim);font-size:12px}
+.review__qna{margin-top:8px;color:var(--dim);font-size:12px}
+.review__true-false{display:inline-flex;gap:8px;margin-left:8px}
+.review__true-false a{color:var(--accent);cursor:pointer}
+.review.rev-extra{display:none}
+.all-reviews{display:inline-block;margin-top:14px;color:var(--accent);font-size:15px;text-decoration:none;cursor:pointer}
+.contacts{padding:22px 0 0;border-top:.5px solid var(--line);margin-top:22px}
+.contacts h2{font:700 20px -apple-system,system-ui,sans-serif;margin:0 0 4px;display:inline-block}
+.contacts__more-btn{background:none;border:0;cursor:pointer;vertical-align:middle;margin-left:6px}
+.contacts__more-btn svg{width:22px;height:22px;fill:var(--dim);transition:transform .2s}
+.contacts__more-btn.rotate svg{transform:rotate(180deg)}
+.contacts__block{overflow:hidden;max-height:0;transition:max-height .25s ease}
+.contacts__block.open{max-height:400px}
+.contacts__list{list-style:none;margin:12px 0 0;padding:0}
+.contacts__list li{margin-bottom:14px}
+.contacts__list li a{color:var(--ink);text-decoration:none;display:flex;flex-direction:column;
+        line-height:1.35;position:relative;padding-left:30px;font-weight:500;width:max-content;max-width:100%}
+.contacts__list li a span{color:var(--dim);font-weight:400}
+.contacts__list li a::before{content:"";width:18px;height:18px;position:absolute;left:0;top:1px;
+        background-repeat:no-repeat;background-position:center;background-size:contain}
+</style>
+</head>
+<body class="theme-light tds-ios">
+<div class="ios-wrap">
+  <header class="ios-top" data-noT>
+    <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="sp"></span>
+    <svg viewBox="0 0 24 24"><path d="M12 3v12m0-12L8 7m4-4l4 4M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </header>
+
+  <section class="ios-head">
+    <img class="ios-icon" src="./icon-192.png" alt="" data-noT>
+    <div class="ios-head-main">
+      <h1 class="ios-name" data-noT data-c="app_name">Ice fishing AR</h1>
+      <div class="ios-dev" data-noT data-c="developer">MyEdhulight- AzxMatrix</div>
+      <div class="ios-actions">
+        <button type="button" class="install-button" id="install-button"><span class="install-button__text">Install</span></button>
+      </div>
+      <div class="loading"><div class="runner"></div></div>
+    </div>
+  </section>
+
+  <section class="ios-metrics" data-noT>
+    <div class="ios-metric">
+      <div class="ios-metric-label" data-t="rating">Rating</div>
+      <div class="ios-metric-val">4.7</div>
+      <div class="Stars" style="--rating: 4.7"></div>
+    </div>
+    <div class="ios-metric">
+      <div class="ios-metric-label" data-t="age">Age</div>
+      <div class="ios-metric-val" data-c="age_label">3+</div>
+    </div>
+    <div class="ios-metric">
+      <div class="ios-metric-label" data-t="installs">Installs</div>
+      <div class="ios-metric-val" data-c="installs_label">10 000+</div>
+    </div>
+  </section>
+
+  <section class="ios-shots" data-noT><a class="shot" data-full="./screenshot-1.webp"><img src="./screenshot-1.webp" alt="" decoding="async" loading="eager" onerror="this.closest('a').remove()"></a><a class="shot" data-full="./screenshot-2.webp"><img src="./screenshot-2.webp" alt="" decoding="async" loading="eager" onerror="this.closest('a').remove()"></a><a class="shot" data-full="./screenshot-3.webp"><img src="./screenshot-3.webp" alt="" decoding="async" loading="eager" onerror="this.closest('a').remove()"></a><a class="shot" data-full="./screenshot-4.webp"><img src="./screenshot-4.webp" alt="" decoding="async" loading="eager" onerror="this.closest('a').remove()"></a></section>
+
+  <section class="ios-sec">
+    <h2 data-t="aboutApp">About this app</h2>
+    <div class="description">
+      <p class="ios-desc" id="text" data-c="description">🎰❄️ Ice Fishing llegó a AR para llevarte el casino online directo al bolsillo: giros rápidos, premios que pican fuerte y una experiencia súper fluida para jugar cuando quieras.<br />
+<br />
+🧊 ¿Listo para “pescar” grandes ganancias? En Ice Fishing encontrarás entretenimiento de casino con partidas dinámicas, efectos increíbles y un lobby pensado para que encuentres tu juego en segundos.<br />
+<br />
+💳 Depósitos y retiros sin vueltas (métodos populares):<br />
+✅ Mercado Pago<br />
+✅ Transferencia bancaria<br />
+✅ Tarjetas Visa / Mastercard<br />
+✅ Billeteras digitales<br />
+<br />
+⚡ Lo que te va a enganchar:<br />
+🎲 Juegos de casino online con acción inmediata<br />
+🎯 Promos y bonos que aparecen seguido<br />
+🔒 Pagos seguros y confirmaciones rápidas<br />
+📲 Interfaz simple, moderna y veloz<br />
+<br />
+🎁 Abrí Ice Fishing, cargá saldo en minutos y empezá a jugar hoy mismo. ❄️💰</p>
+      <div class="shadow"></div>
+    </div>
+    <button type="button" id="expand-button" data-show="Read more" data-hide="Read less">Read more</button>
+    <div class="ios-cat" data-noT><b data-c="category">Gambling</b></div>
+  </section>
+
+  <section class="ios-sec">
+    <h2 data-t="ratingsReviews">Ratings and reviews</h2>
+    <div class="ios-rr">
+      <div class="ios-rr-left">
+        <div class="ios-rr-num" data-noT>4.7</div>
+        <div class="ios-rr-of"><span data-t="outOf">out of</span> 5</div>
+      </div>
+      <div class="ios-rr-bars">
+        <div class="ios-bar-row"><span class="ios-bar-stars"><span class="Stars" style="--rating: 5"></span></span><span class="ios-bar"><span class="ios-bar-fill" style="width:87%"></span></span></div>
+        <div class="ios-bar-row"><span class="ios-bar-stars"><span class="Stars" style="--rating: 4"></span></span><span class="ios-bar"><span class="ios-bar-fill" style="width:71%"></span></span></div>
+        <div class="ios-bar-row"><span class="ios-bar-stars"><span class="Stars" style="--rating: 3"></span></span><span class="ios-bar"><span class="ios-bar-fill" style="width:29%"></span></span></div>
+        <div class="ios-bar-row"><span class="ios-bar-stars"><span class="Stars" style="--rating: 2"></span></span><span class="ios-bar"><span class="ios-bar-fill" style="width:2%"></span></span></div>
+        <div class="ios-bar-row"><span class="ios-bar-stars"><span class="Stars" style="--rating: 1"></span></span><span class="ios-bar"><span class="ios-bar-fill" style="width:2%"></span></span></div>
+        <div class="ios-rr-count" data-noT>100 <span data-t="reviews">reviews</span></div>
+      </div>
+    </div>
+    <div class="ios-revs"><div class="review commentWrapper" data-c-rev="0"><div class="review__top "><div class="review__img" style="width:auto;height:auto"><div class="rev-ava">N</div></div><div class="review__name"><h3 data-cr="author">NicoRamos</h3></div><div class="review__more-box"><a class="review__more" aria-label="More reviews"><svg class="icon-color" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M12,16A2,2 0 0,1 14,18A2,2 0 0,1 12,20A2,2 0 0,1 10,18A2,2 0 0,1 12,16M12,10A2,2 0 0,1 14,12A2,2 0 0,1 12,14A2,2 0 0,1 10,12A2,2 0 0,1 12,10M12,4A2,2 0 0,1 14,6A2,2 0 0,1 12,8A2,2 0 0,1 10,6A2,2 0 0,1 12,4Z"></path></svg></a></div></div><div class="review__rating"><div class="Stars" style="--rating: 5.0" aria-label="Rating"></div></div><div class="review__text"><p data-cr="text">Cargué $5.000 con Mercado Pago, me dieron giros gratis y saqué $12.400. Retiro a Brubank en 10 min 🔥</p></div><div class="review__likes"><span data-noT>84</span> <span data-t="foundHelpful">people found this review helpful.</span></div><div class="review__qna"><span data-t="qnaQuestion">Was this review helpful?</span><div class="review__true-false "><a class="btn-true" data-t="qnaYes">Yes</a><a class="btn-false" data-t="qnaNo">No</a></div></div></div><div class="review commentWrapper" data-c-rev="1"><div class="review__top "><div class="review__img" style="width:auto;height:auto"><div class="rev-ava">M</div></div><div class="review__name"><h3 data-cr="author">MatiCordoba</h3></div><div class="review__more-box"><a class="review__more" aria-label="More reviews"><svg class="icon-color" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M12,16A2,2 0 0,1 14,18A2,2 0 0,1 12,20A2,2 0 0,1 10,18A2,2 0 0,1 12,16M12,10A2,2 0 0,1 14,12A2,2 0 0,1 12,14A2,2 0 0,1 10,12A2,2 0 0,1 12,10M12,4A2,2 0 0,1 14,6A2,2 0 0,1 12,8A2,2 0 0,1 10,6A2,2 0 0,1 12,4Z"></path></svg></a></div></div><div class="review__rating"><div class="Stars" style="--rating: 5.0" aria-label="Rating"></div></div><div class="review__text"><p data-cr="text">Ice Fishing me sorprendió. Depósito con Ualá ok, el bono del 100% cayó al toque y ya retiré $8.000 a mi CVU. Fácil de usar 👌</p></div><div class="review__likes"><span data-noT>51</span> <span data-t="foundHelpful">people found this review helpful.</span></div><div class="review__qna"><span data-t="qnaQuestion">Was this review helpful?</span><div class="review__true-false "><a class="btn-true" data-t="qnaYes">Yes</a><a class="btn-false" data-t="qnaNo">No</a></div></div></div><div class="review commentWrapper" data-c-rev="2"><div class="review__top "><div class="review__img" style="width:auto;height:auto"><div class="rev-ava">F</div></div><div class="review__name"><h3 data-cr="author">FlorBaires</h3></div><div class="review__more-box"><a class="review__more" aria-label="More reviews"><svg class="icon-color" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M12,16A2,2 0 0,1 14,18A2,2 0 0,1 12,20A2,2 0 0,1 10,18A2,2 0 0,1 12,16M12,10A2,2 0 0,1 14,12A2,2 0 0,1 12,14A2,2 0 0,1 10,12A2,2 0 0,1 12,10M12,4A2,2 0 0,1 14,6A2,2 0 0,1 12,8A2,2 0 0,1 10,6A2,2 0 0,1 12,4Z"></path></svg></a></div></div><div class="review__rating"><div class="Stars" style="--rating: 5.0" aria-label="Rating"></div></div><div class="review__text"><p data-cr="text">Está buena para tirar unos giros cuando estoy al pedo. Retiré $3.500 a Mercado Pago, tardó como 1 hora pero llegó. Le falta un poquito de info de movimientos, igual cumple 🙂</p></div><div class="review__likes"><span data-noT>37</span> <span data-t="foundHelpful">people found this review helpful.</span></div><div class="review__qna"><span data-t="qnaQuestion">Was this review helpful?</span><div class="review__true-false "><a class="btn-true" data-t="qnaYes">Yes</a><a class="btn-false" data-t="qnaNo">No</a></div></div></div><div class="review commentWrapper rev-extra" data-c-rev="3"><div class="review__top "><div class="review__img" style="width:auto;height:auto"><div class="rev-ava">L</div></div><div class="review__name"><h3 data-cr="author">Lucho_87</h3></div><div class="review__more-box"><a class="review__more" aria-label="More reviews"><svg class="icon-color" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M12,16A2,2 0 0,1 14,18A2,2 0 0,1 12,20A2,2 0 0,1 10,18A2,2 0 0,1 12,16M12,10A2,2 0 0,1 14,12A2,2 0 0,1 12,14A2,2 0 0,1 10,12A2,2 0 0,1 12,10M12,4A2,2 0 0,1 14,6A2,2 0 0,1 12,8A2,2 0 0,1 10,6A2,2 0 0,1 12,4Z"></path></svg></a></div></div><div class="review__rating"><div class="Stars" style="--rating: 4.0" aria-label="Rating"></div></div><div class="review__text"><p data-cr="text">Buenísima. Metí $2.000 desde Banco Nación y en la noche ya estaba cobrando $6.700. Las promos de giros gratis suman 😄</p></div><div class="review__qna"><span data-t="qnaQuestion">Was this review helpful?</span><div class="review__true-false "><a class="btn-true" data-t="qnaYes">Yes</a><a class="btn-false" data-t="qnaNo">No</a></div></div></div><div class="review commentWrapper rev-extra" data-c-rev="4"><div class="review__top "><div class="review__img" style="width:auto;height:auto"><div class="rev-ava">T</div></div><div class="review__name"><h3 data-cr="author">TomiMza</h3></div><div class="review__more-box"><a class="review__more" aria-label="More reviews"><svg class="icon-color" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M12,16A2,2 0 0,1 14,18A2,2 0 0,1 12,20A2,2 0 0,1 10,18A2,2 0 0,1 12,16M12,10A2,2 0 0,1 14,12A2,2 0 0,1 12,14A2,2 0 0,1 10,12A2,2 0 0,1 12,10M12,4A2,2 0 0,1 14,6A2,2 0 0,1 12,8A2,2 0 0,1 10,6A2,2 0 0,1 12,4Z"></path></svg></a></div></div><div class="review__rating"><div class="Stars" style="--rating: 5.0" aria-label="Rating"></div></div><div class="review__text"><p data-cr="text">La app está bien y paga. Cargué $10.000 por Transferencia (BBVA) y retiré $14.200 sin vueltas. Solo me gustaría más filtros en el historial y que guarde mejor la última sección 👍</p></div><div class="review__qna"><span data-t="qnaQuestion">Was this review helpful?</span><div class="review__true-false "><a class="btn-true" data-t="qnaYes">Yes</a><a class="btn-false" data-t="qnaNo">No</a></div></div></div><div class="review commentWrapper rev-extra" data-c-rev="5"><div class="review__top "><div class="review__img" style="width:auto;height:auto"><div class="rev-ava">G</div></div><div class="review__name"><h3 data-cr="author">GabyRosario</h3></div><div class="review__more-box"><a class="review__more" aria-label="More reviews"><svg class="icon-color" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M12,16A2,2 0 0,1 14,18A2,2 0 0,1 12,20A2,2 0 0,1 10,18A2,2 0 0,1 12,16M12,10A2,2 0 0,1 14,12A2,2 0 0,1 12,14A2,2 0 0,1 10,12A2,2 0 0,1 12,10M12,4A2,2 0 0,1 14,6A2,2 0 0,1 12,8A2,2 0 0,1 10,6A2,2 0 0,1 12,4Z"></path></svg></a></div></div><div class="review__rating"><div class="Stars" style="--rating: 5.0" aria-label="Rating"></div></div><div class="review__text"><p data-cr="text">Ice Fishing es re práctica. Deposité $3.000 con Prex, me tiró un bonus y terminé retirando $9.100 a MP. Cero drama hasta ahora 😎</p></div><div class="review__qna"><span data-t="qnaQuestion">Was this review helpful?</span><div class="review__true-false "><a class="btn-true" data-t="qnaYes">Yes</a><a class="btn-false" data-t="qnaNo">No</a></div></div></div><div class="review commentWrapper rev-extra" data-c-rev="6"><div class="review__top "><div class="review__img" style="width:auto;height:auto"><div class="rev-ava">F</div></div><div class="review__name"><h3 data-cr="author">FedeLP</h3></div><div class="review__more-box"><a class="review__more" aria-label="More reviews"><svg class="icon-color" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M12,16A2,2 0 0,1 14,18A2,2 0 0,1 12,20A2,2 0 0,1 10,18A2,2 0 0,1 12,16M12,10A2,2 0 0,1 14,12A2,2 0 0,1 12,14A2,2 0 0,1 10,12A2,2 0 0,1 12,10M12,4A2,2 0 0,1 14,6A2,2 0 0,1 12,8A2,2 0 0,1 10,6A2,2 0 0,1 12,4Z"></path></svg></a></div></div><div class="review__rating"><div class="Stars" style="--rating: 4.0" aria-label="Rating"></div></div><div class="review__text"><p data-cr="text">@FlorBaires me pasó igual con el retiro, tarda pero llega. En general va bien, solo una vez se me congeló y se arregló actualizando. Cargué $4.000 con Mercado Pago y después retiré $5.600 al CVU.</p></div><div class="review__qna"><span data-t="qnaQuestion">Was this review helpful?</span><div class="review__true-false "><a class="btn-true" data-t="qnaYes">Yes</a><a class="btn-false" data-t="qnaNo">No</a></div></div></div><div class="review commentWrapper rev-extra" data-c-rev="7"><div class="review__top "><div class="review__img" style="width:auto;height:auto"><div class="rev-ava" data-init="V"><img src="./rev-1.webp" alt="" loading="lazy" onerror="var p=this.parentNode;p.removeChild(this);p.textContent=p.getAttribute(&quot;data-init&quot;)"></div></div><div class="review__name"><h3 data-cr="author">ValeSanIsidro</h3></div><div class="review__more-box"><a class="review__more" aria-label="More reviews"><svg class="icon-color" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M12,16A2,2 0 0,1 14,18A2,2 0 0,1 12,20A2,2 0 0,1 10,18A2,2 0 0,1 12,16M12,10A2,2 0 0,1 14,12A2,2 0 0,1 12,14A2,2 0 0,1 10,12A2,2 0 0,1 12,10M12,4A2,2 0 0,1 14,6A2,2 0 0,1 12,8A2,2 0 0,1 10,6A2,2 0 0,1 12,4Z"></path></svg></a></div></div><div class="review__rating"><div class="Stars" style="--rating: 5.0" aria-label="Rating"></div></div><div class="review__text"><p data-cr="text">Me gusta, es simple y no te marea. En Ice Fishing el retiro a Ualá me demoró unos 20-30 min, pero ok. Bonus piola, solo a veces se traba si estoy con 4G 😅</p></div><div class="review__qna"><span data-t="qnaQuestion">Was this review helpful?</span><div class="review__true-false "><a class="btn-true" data-t="qnaYes">Yes</a><a class="btn-false" data-t="qnaNo">No</a></div></div></div></div>
+    <a class="all-reviews" href="javascript:void(0);" data-t="showAll">See all reviews</a>
+  </section>
+
+  <section id="footer" class="contacts"><div class="container"><div class="contacts__container"><div class="title__top "><div class="contacts__title title"><h2 data-t="contactDev">Contact the developer</h2></div><a class="contacts__more-btn more-btn rotate" aria-label="More Information"><svg class="icon-color" width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg></a></div><div class="contacts__block open"><ul class="contacts__list"><li><a href="https://Icefishing.com" class="site" target="_blank" rel="noopener nofollow"><span data-t="website">Website</span></a></li></ul></div></div></div></section>
+</div>
+<style>
+.rev-ava{width:48px;height:48px;border-radius:50%;background:var(--progress-color);color:var(--color-darker);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:19px;overflow:hidden;flex:0 0 auto}
+.rev-ava img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.review.rev-extra{display:none}
+[dir="rtl"] .description__main-content,[dir="rtl"] .review__text,[dir="rtl"] .review__text p,[dir="rtl"] .review__name h3{text-align:right}
+[dir="rtl"] .review__top,[dir="rtl"] .app-comp__info-subtitle,[dir="rtl"] .program-info-first{flex-direction:row-reverse}
+.contacts__list li a.site:before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235f6368' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c2.5 2.5 2.5 15 0 18M12 3c-2.5 2.5-2.5 15 0 18'/%3E%3C/svg%3E") no-repeat center/contain}
+.contacts__list li a.email:before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235f6368' stroke-width='2'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='M3 7l9 6 9-6'/%3E%3C/svg%3E") no-repeat center/contain}
+.contacts__list li a.local:before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235f6368' stroke-width='2'%3E%3Cpath d='M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z'/%3E%3Ccircle cx='12' cy='10' r='2.5'/%3E%3C/svg%3E") no-repeat center/contain}
+/* Обвод-прогресс вокруг иконки при установке — делаем заметным:
+   без белого «диска» в центре, кольцо вписываем в блок иконки (66px),
+   обводку толще и цветом акцента (был почти-белый #EBEBEB и обрезалась). */
+.program-logo{overflow:visible!important}
+.program-logo .donut{width:60px!important;height:60px!important}
+.donut-hole{fill:transparent!important}
+.donut-ring{stroke:rgba(130,130,140,.35)!important;stroke-width:3!important}
+.donut-segment,.donut-segment-2{stroke:var(--accent)!important;stroke-width:3.4!important;stroke-linecap:round!important}
+</style>
+<script>
+(function(){
+  var I18N={"en":{"install":"Install","go":"Continue","open":"Open","installing":"Installing…","aboutApp":"About this app","ratingsReviews":"Ratings and reviews","readMore":"Read more","readLess":"Read less","reviews":"reviews","installs":"Installs","rating":"Rating","age":"Age","showAll":"See all reviews","iosTitle":"Add to Home Screen","iosStep1":"Tap the Share button below.","iosStep2":"Choose \u0022Add to Home Screen\u0022.","iosStep3":"Tap \u0022Add\u0022, then open the app.","iosGot":"Got it","foundHelpful":"people found this review helpful.","qnaQuestion":"Was this review helpful?","qnaYes":"Yes","qnaNo":"No","contactDev":"Contact the developer","website":"Website","email":"Email","address":"Address","outOf":"out of"},"ru":{"install":"Установить","go":"Перейти","open":"Открыть","installing":"Установка…","aboutApp":"Об этом приложении","ratingsReviews":"Оценки и отзывы","readMore":"Читать далее","readLess":"Свернуть","reviews":"отзывов","installs":"Установки","rating":"Оценка","age":"Возраст","showAll":"Все отзывы","iosTitle":"На экран «Домой»","iosStep1":"Нажмите «Поделиться» внизу.","iosStep2":"Выберите «На экран Домой».","iosStep3":"Нажмите «Добавить» и откройте приложение.","iosGot":"Понятно","foundHelpful":"человек посчитали этот отзыв полезным.","qnaQuestion":"Была ли эта информация полезна для вас?","qnaYes":"Да","qnaNo":"Нет","contactDev":"Связаться с разработчиком","website":"Веб-сайт","email":"Электронная почта","address":"Адрес","outOf":"из"},"uk":{"install":"Встановити","go":"Перейти","open":"Відкрити","installing":"Встановлення…","aboutApp":"Про застосунок","ratingsReviews":"Оцінки та відгуки","readMore":"Читати далі","readLess":"Згорнути","reviews":"відгуків","installs":"Встановлення","rating":"Оцінка","age":"Вік","showAll":"Усі відгуки","iosTitle":"На екран «Дім»","iosStep1":"Натисніть «Поділитися» внизу.","iosStep2":"Виберіть «На екран Дім».","iosStep3":"Натисніть «Додати» й відкрийте застосунок.","iosGot":"Зрозуміло","foundHelpful":"людей вважають цей відгук корисним.","qnaQuestion":"Чи була ця інформація корисною?","qnaYes":"Так","qnaNo":"Ні","contactDev":"Зв’язатися з розробником","website":"Веб-сайт","email":"Електронна пошта","address":"Адреса","outOf":"з"},"es":{"install":"Instalar","open":"Abrir","installing":"Instalando…","aboutApp":"Acerca de esta app","ratingsReviews":"Reseñas y valoraciones","readMore":"Leer más","readLess":"Leer menos","reviews":"reseñas","installs":"Instalaciones","rating":"Valoración","age":"Edad","showAll":"Ver todas las reseñas","iosTitle":"Añadir a inicio","iosStep1":"Toca el botón Compartir abajo.","iosStep2":"Elige \u0022Añadir a pantalla de inicio\u0022.","iosStep3":"Toca \u0022Añadir\u0022 y abre la app.","iosGot":"Entendido","foundHelpful":"personas encontraron útil esta reseña.","qnaQuestion":"¿Te ha resultado útil esta reseña?","qnaYes":"Sí","qnaNo":"No","contactDev":"Contactar con el desarrollador","website":"Sitio web","email":"Correo electrónico","address":"Dirección","outOf":"de"},"pt":{"install":"Instalar","open":"Abrir","installing":"Instalando…","aboutApp":"Sobre este app","ratingsReviews":"Classificações e avaliações","readMore":"Ler mais","readLess":"Ler menos","reviews":"avaliações","installs":"Instalações","rating":"Avaliação","age":"Idade","showAll":"Ver todas as avaliações","iosTitle":"Adicionar à tela inicial","iosStep1":"Toque no botão Compartilhar abaixo.","iosStep2":"Escolha \u0022Adicionar à Tela de Início\u0022.","iosStep3":"Toque em \u0022Adicionar\u0022 e abra o app.","iosGot":"Entendi","foundHelpful":"pessoas acharam esta avaliação útil.","qnaQuestion":"Esta avaliação foi útil?","qnaYes":"Sim","qnaNo":"Não","contactDev":"Contactar o desenvolvedor","website":"Site","email":"E-mail","address":"Endereço","outOf":"de"},"de":{"install":"Installieren","open":"Öffnen","installing":"Wird installiert…","aboutApp":"Über diese App","ratingsReviews":"Rezensionen und Bewertungen","readMore":"Mehr ansehen","readLess":"Weniger","reviews":"Rezensionen","installs":"Installationen","rating":"Bewertung","age":"Alter","showAll":"Alle Rezensionen ansehen","iosTitle":"Zum Home-Bildschirm","iosStep1":"Tippe unten auf „Teilen“.","iosStep2":"Wähle „Zum Home-Bildschirm“.","iosStep3":"Tippe „Hinzufügen“ und öffne die App.","iosGot":"Verstanden","foundHelpful":"Personen fanden diese Rezension hilfreich.","qnaQuestion":"War diese Rezension hilfreich?","qnaYes":"Ja","qnaNo":"Nein","contactDev":"Entwickler kontaktieren","website":"Website","email":"E-Mail","address":"Adresse","outOf":"von"},"fr":{"install":"Installer","open":"Ouvrir","installing":"Installation…","aboutApp":"À propos de cette appli","ratingsReviews":"Notes et avis","readMore":"En savoir plus","readLess":"Réduire","reviews":"avis","installs":"Installations","rating":"Note","age":"Âge","showAll":"Voir tous les avis","iosTitle":"Ajouter à l\u0027accueil","iosStep1":"Touchez le bouton Partager ci-dessous.","iosStep2":"Choisissez « Sur l\u0027écran d\u0027accueil ».","iosStep3":"Touchez « Ajouter » puis ouvrez l\u0027appli.","iosGot":"Compris","foundHelpful":"personnes ont trouvé cet avis utile.","qnaQuestion":"Cet avis vous a-t-il été utile ?","qnaYes":"Oui","qnaNo":"Non","contactDev":"Contacter le développeur","website":"Site Web","email":"E-mail","address":"Adresse","outOf":"sur"},"pl":{"install":"Zainstaluj","open":"Otwórz","installing":"Instalowanie…","aboutApp":"O aplikacji","ratingsReviews":"Oceny i recenzje","readMore":"Czytaj więcej","readLess":"Zwiń","reviews":"recenzji","installs":"Instalacje","rating":"Ocena","age":"Wiek","showAll":"Zobacz wszystkie recenzje","iosTitle":"Dodaj do ekranu głównego","iosStep1":"Naciśnij przycisk Udostępnij poniżej.","iosStep2":"Wybierz \u0022Do ekranu początkowego\u0022.","iosStep3":"Naciśnij \u0022Dodaj\u0022 i otwórz aplikację.","iosGot":"Rozumiem","foundHelpful":"osób uznało tę recenzję za pomocną.","qnaQuestion":"Czy ta recenzja była pomocna?","qnaYes":"Tak","qnaNo":"Nie","contactDev":"Skontaktuj się z deweloperem","website":"Witryna","email":"E-mail","address":"Adres","outOf":"z"},"hi":{"install":"इंस्टॉल करें","open":"खोलें","installing":"इंस्टॉल हो रहा है…","aboutApp":"इस ऐप के बारे में","ratingsReviews":"रेटिंग और समीक्षाएँ","readMore":"और पढ़ें","readLess":"कम करें","reviews":"समीक्षाएँ","installs":"इंस्टॉल","rating":"रेटिंग","age":"आयु","showAll":"सभी समीक्षाएँ देखें","iosTitle":"होम स्क्रीन में जोड़ें","iosStep1":"नीचे शेयर बटन दबाएँ।","iosStep2":"\u0022होम स्क्रीन में जोड़ें\u0022 चुनें।","iosStep3":"\u0022जोड़ें\u0022 दबाएँ, फिर ऐप खोलें।","iosGot":"ठीक है","foundHelpful":"लोगों को यह समीक्षा उपयोगी लगी.","qnaQuestion":"क्या यह समीक्षा उपयोगी थी?","qnaYes":"हाँ","qnaNo":"नहीं","contactDev":"डेवलपर से संपर्क करें","website":"वेबसाइट","email":"ईमेल","address":"पता","outOf":"में से"},"id":{"install":"Instal","open":"Buka","installing":"Menginstal…","aboutApp":"Tentang aplikasi ini","ratingsReviews":"Rating dan ulasan","readMore":"Baca selengkapnya","readLess":"Ciutkan","reviews":"ulasan","installs":"Pemasangan","rating":"Rating","age":"Usia","showAll":"Lihat semua ulasan","iosTitle":"Tambahkan ke Layar Utama","iosStep1":"Ketuk tombol Bagikan di bawah.","iosStep2":"Pilih \u0022Ke Layar Utama\u0022.","iosStep3":"Ketuk \u0022Tambah\u0022, lalu buka aplikasi.","iosGot":"Mengerti","foundHelpful":"orang merasa ulasan ini bermanfaat.","qnaQuestion":"Apakah ulasan ini bermanfaat?","qnaYes":"Ya","qnaNo":"Tidak","contactDev":"Hubungi pengembang","website":"Situs web","email":"Email","address":"Alamat","outOf":"dari"},"tr":{"install":"Yükle","open":"Aç","installing":"Yükleniyor…","aboutApp":"Bu uygulama hakkında","ratingsReviews":"Puanlar ve yorumlar","readMore":"Daha fazla","readLess":"Daralt","reviews":"yorum","installs":"Yükleme","rating":"Puan","age":"Yaş","showAll":"Tüm yorumları gör","iosTitle":"Ana Ekrana Ekle","iosStep1":"Aşağıdaki Paylaş düğmesine dokunun.","iosStep2":"\u0022Ana Ekrana Ekle\u0022 seçin.","iosStep3":"\u0022Ekle\u0022 ye dokunun, sonra uygulamayı açın.","iosGot":"Anladım","foundHelpful":"kişi bu yorumu yararlı buldu.","qnaQuestion":"Bu yorum yararlı oldu mu?","qnaYes":"Evet","qnaNo":"Hayır","contactDev":"Geliştiriciyle iletişime geç","website":"Web sitesi","email":"E-posta","address":"Adres","outOf":"üzerinden"},"ar":{"install":"تثبيت","open":"فتح","installing":"جارٍ التثبيت…","aboutApp":"حول هذا التطبيق","ratingsReviews":"التقييمات والمراجعات","readMore":"قراءة المزيد","readLess":"عرض أقل","reviews":"مراجعة","installs":"التثبيتات","rating":"التقييم","age":"العمر","showAll":"عرض كل المراجعات","iosTitle":"أضف إلى الشاشة الرئيسية","iosStep1":"اضغط زر المشاركة بالأسفل.","iosStep2":"اختر \u0022أضف إلى الشاشة الرئيسية\u0022.","iosStep3":"اضغط \u0022إضافة\u0022 ثم افتح التطبيق.","iosGot":"حسناً","foundHelpful":"شخصًا وجدوا هذه المراجعة مفيدة.","qnaQuestion":"هل كانت هذه المراجعة مفيدة؟","qnaYes":"نعم","qnaNo":"لا","contactDev":"التواصل مع المطور","website":"الموقع الإلكتروني","email":"البريد الإلكتروني","address":"العنوان","outOf":"من"}}, MATCH=0, ROLE="lead", OFFER="", INSTALL="https://cloakingflow.com/pwa-install";
+  // GO — резолв блэка по click_id на нашем домене: адрес блэка не вшит в
+  // файлы, одна витрина обслуживает любые кампании. Только у роли lead.
+  var GO="https://cloakingflow.com/pwa-go";
+  // Мультиязычный контент: паки по языкам, код базового (уже напечатан
+  // сервером) и конфиг сопоставления (RTL + псевдонимы, как в PwaLanguages).
+  var CONTENT={"es":{"app_name":"Ice fishing AR","developer":"MyEdhulight- AzxMatrix","category":"Gambling","description":"🎰❄️ Ice Fishing llegó a AR para llevarte el casino online directo al bolsillo: giros rápidos, premios que pican fuerte y una experiencia súper fluida para jugar cuando quieras.\r\n\r\n🧊 ¿Listo para “pescar” grandes ganancias? En Ice Fishing encontrarás entretenimiento de casino con partidas dinámicas, efectos increíbles y un lobby pensado para que encuentres tu juego en segundos.\r\n\r\n💳 Depósitos y retiros sin vueltas (métodos populares):\r\n✅ Mercado Pago\r\n✅ Transferencia bancaria\r\n✅ Tarjetas Visa \/ Mastercard\r\n✅ Billeteras digitales\r\n\r\n⚡ Lo que te va a enganchar:\r\n🎲 Juegos de casino online con acción inmediata\r\n🎯 Promos y bonos que aparecen seguido\r\n🔒 Pagos seguros y confirmaciones rápidas\r\n📲 Interfaz simple, moderna y veloz\r\n\r\n🎁 Abrí Ice Fishing, cargá saldo en minutos y empezá a jugar hoy mismo. ❄️💰","size_label":"74.2 МБ","installs_label":"10 000+","age_label":"3+","dev_address":"","reviews":[{"author":"NicoRamos","text":"Cargué $5.000 con Mercado Pago, me dieron giros gratis y saqué $12.400. Retiro a Brubank en 10 min 🔥","rating":5,"helpful":84,"avatar":""},{"author":"MatiCordoba","text":"Ice Fishing me sorprendió. Depósito con Ualá ok, el bono del 100% cayó al toque y ya retiré $8.000 a mi CVU. Fácil de usar 👌","rating":5,"helpful":51,"avatar":""},{"author":"FlorBaires","text":"Está buena para tirar unos giros cuando estoy al pedo. Retiré $3.500 a Mercado Pago, tardó como 1 hora pero llegó. Le falta un poquito de info de movimientos, igual cumple 🙂","rating":5,"helpful":37,"avatar":""},{"author":"Lucho_87","text":"Buenísima. Metí $2.000 desde Banco Nación y en la noche ya estaba cobrando $6.700. Las promos de giros gratis suman 😄","rating":4,"helpful":0,"avatar":""},{"author":"TomiMza","text":"La app está bien y paga. Cargué $10.000 por Transferencia (BBVA) y retiré $14.200 sin vueltas. Solo me gustaría más filtros en el historial y que guarde mejor la última sección 👍","rating":5,"helpful":0,"avatar":""},{"author":"GabyRosario","text":"Ice Fishing es re práctica. Deposité $3.000 con Prex, me tiró un bonus y terminé retirando $9.100 a MP. Cero drama hasta ahora 😎","rating":5,"helpful":0,"avatar":""},{"author":"FedeLP","text":"@FlorBaires me pasó igual con el retiro, tarda pero llega. En general va bien, solo una vez se me congeló y se arregló actualizando. Cargué $4.000 con Mercado Pago y después retiré $5.600 al CVU.","rating":4,"helpful":0,"avatar":""},{"author":"ValeSanIsidro","text":"Me gusta, es simple y no te marea. En Ice Fishing el retiro a Ualá me demoró unos 20-30 min, pero ok. Bonus piola, solo a veces se traba si estoy con 4G 😅","rating":5,"helpful":0,"avatar":"rev-1.webp"}]}}, BASE="es", LCFG={"rtl":["ar","he","fa","ur","ps","sd","ug","yi","dv"],"aliases":{"iw":"he","ji":"yi","in":"id","mo":"ro","jw":"jv","sh":"sr","fil":"tl"}};
+  // ROLE: 'lead' — кнопка «Перейти» ведёт на блэк (OFFER); 'moderator' —
+  // кнопка мёртвая (страница-заглушка). Установки нет.
+
+  // Тема устройства (их CSS держит обе темы классами; выбираем одну).
+  function applyTheme(){
+    if(!MATCH) return;
+    var dark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.body.classList.toggle('theme-dark',!!dark);
+    document.body.classList.toggle('theme-light',!dark);
+  }
+  applyTheme();
+  if(MATCH&&window.matchMedia){ try{ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme); }catch(e){} }
+
+  // Код языка посетителя — как на сервере (PwaLanguages::packCode): нижний
+  // регистр, часть до дефиса, псевдонимы (iw→he, in→id, fil→tl…). Прежний
+  // slice(0,2) ломался на fil-PH → «fi» (финский), поэтому берём код целиком.
+  function packCode(nav){
+    var p=((nav||'')+'').toLowerCase().split('-')[0].replace(/[^a-z]/g,'');
+    return (LCFG&&LCFG.aliases&&LCFG.aliases[p])||p;
+  }
+  var lang=packCode(navigator.language)||BASE||'en';
+
+  // UI-подписи (data-t) — по встроенному словарю; вне 12 языков откат на en.
+  var dict=I18N[lang]||I18N.en;
+  function t(k){ return (dict&&dict[k])||I18N.en[k]||''; }
+  document.documentElement.lang=lang;
+  document.documentElement.dir=(LCFG&&LCFG.rtl&&LCFG.rtl.indexOf(lang)>=0)?'rtl':'ltr';
+  [].forEach.call(document.querySelectorAll('[data-t]'),function(el){ var v=t(el.getAttribute('data-t')); if(v) el.textContent=v; });
+
+  // Контент клиента. Базовый язык уже напечатан сервером. Если посетитель
+  // говорит на языке, который клиент ЗАПОЛНИЛ (есть в CONTENT и это не база) —
+  // подменяем текст его переводом. Иначе оставляем базу, а ниже пробуем
+  // автоперевод как ЗАПАС (только для незаполненных языков).
+  var filled = !!(CONTENT && CONTENT[lang]) && lang!==BASE;
+  function esc(s){ return (''+s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function applyContent(c){
+    [].forEach.call(document.querySelectorAll('[data-c]'),function(el){
+      var k=el.getAttribute('data-c');
+      if(c[k]==null||c[k]==='') return;
+      if(k==='description'){ el.innerHTML=esc(c[k]).replace(/\n/g,'<br>'); }
+      else { el.textContent=c[k]; }
+    });
+    var list=c.reviews||[];
+    [].forEach.call(document.querySelectorAll('[data-c-rev]'),function(row){
+      var i=parseInt(row.getAttribute('data-c-rev'),10), r=list[i];
+      if(!r) return;
+      var au=row.querySelector('[data-cr="author"]'); if(au&&r.author) au.textContent=r.author;
+      var tx=row.querySelector('[data-cr="text"]');   if(tx&&r.text!=null) tx.textContent=r.text;
+    });
+    // Строка адреса скрыта сервером при пустом базовом адресе — раскрываем её,
+    // если у языка адрес есть (иначе оставляем скрытой).
+    var arow=document.querySelector('[data-c-row="addr"]');
+    if(arow){ var a=c.dev_address; arow.hidden=!(a&&(''+a).trim()); }
+  }
+  if(filled){ try{ applyContent(CONTENT[lang]); }catch(e){} }
+
+  // Подпись кнопки: лид — «Перейти», модератор — «Установить».
+  var labelMain=(ROLE==='lead')?t('go'):t('install'), labelBusy=t('installing');
+  function setLabel(txt){ [].forEach.call(document.querySelectorAll('.install-button .install-button__text'),function(x){ x.textContent=txt; }); }
+  setLabel(labelMain);
+
+  // Описание: свернуть/развернуть.
+  (function(){
+    var btn=document.getElementById('expand-button'), text=document.getElementById('text'),
+        shadow=document.querySelector('.description .shadow');
+    if(!btn||!text) return;
+    var more=t('readMore'), less=t('readLess');
+    function collapse(){ text.classList.add('collapsed'); if(shadow) shadow.style.display=''; btn.textContent=more; }
+    function expand(){ text.classList.remove('collapsed'); if(shadow) shadow.style.display='none'; btn.textContent=less; }
+    collapse();
+    btn.addEventListener('click',function(){ text.classList.contains('collapsed')?expand():collapse(); });
+  })();
+
+  // Все отзывы.
+  (function(){
+    var link=document.querySelector('.all-reviews');
+    if(!link) return;
+    var extra=document.querySelectorAll('.review.rev-extra');
+    if(!extra.length){ link.style.display='none'; return; }
+    link.addEventListener('click',function(e){
+      e.preventDefault();
+      [].forEach.call(extra,function(r){ r.hidden=false; r.classList.remove('rev-extra'); });
+      link.style.display='none';
+    });
+  })();
+
+  // Контакты разработчика: аккордеон.
+  (function(){
+    var btn=document.querySelector('.contacts__more-btn'), block=document.querySelector('.contacts__block');
+    if(!btn||!block) return;
+    btn.addEventListener('click',function(){ block.classList.toggle('open'); btn.classList.toggle('rotate'); });
+  })();
+
+  // Переход на блэк (только у витрины лида). Метки клика роутер пронёс
+  // в адрес: `cf` → это наш click_id, подставляем его в макрос {click_id}
+  // оффера; остальные метки (gclid, sub1..) добавляем параметрами; чужие
+  // неподставленные макросы вырезаем, чтобы не уехали буквой.
+  // Запасная сборка блэка в браузере — только если наш /pwa-go недоступен.
+  // Совпадает со старым поведением: адрес берётся из вшитого OFFER.
+  function fallbackBlack(cf, params){
+    if(!OFFER){ return; }
+    if(INSTALL&&cf){ try{ var pu=INSTALL+'?cf='+encodeURIComponent(cf); if(navigator.sendBeacon){navigator.sendBeacon(pu);}else{(new Image()).src=pu;} }catch(e){} }
+    var url=OFFER.replace(/\{click_id\}/g, encodeURIComponent(cf));
+    url=url.replace(/\{[a-z0-9_]+\}/gi,'');
+    var extra=[];
+    for(var i=0;i<params.length;i++){ extra.push(params[i]); }
+    if(extra.length){ url += (url.indexOf('?')===-1?'?':'&') + extra.join('&'); }
+    location.href=url;
+  }
+
+  function gotoOffer(){
+    if(ROLE!=='lead'){ return; }
+    var p=null; try{ p=new URLSearchParams(location.search); }catch(e){}
+    var cf=p?(p.get('cf')||''):'';
+
+    // Метки визита форвардим нашему резолверу и запасной сборке.
+    var fwd=[];
+    if(p){ p.forEach(function(v,k){ if(k!=='cf'&&k!=='pwa'&&k!=='c'&&k!=='campaign'){ fwd.push(encodeURIComponent(k)+'='+encodeURIComponent(v)); } }); }
+
+    // Основной путь: адрес блэка собирает СЕРВЕР по click_id (актуальный
+    // оффер кампании, метки и защита от подмены — как на обычном потоке).
+    if(GO&&cf){
+      var go=GO+'?cf='+encodeURIComponent(cf)+(fwd.length?'&'+fwd.join('&'):'');
+      var done=false;
+      var to=setTimeout(function(){ if(!done){ done=true; fallbackBlack(cf, fwd); } }, 5000);
+      try{
+        fetch(go,{cache:'no-store'}).then(function(r){ return r.json(); }).then(function(d){
+          if(done) return; done=true; clearTimeout(to);
+          if(d&&d.url){ location.href=d.url; } else { fallbackBlack(cf, fwd); }
+        }).catch(function(){ if(done) return; done=true; clearTimeout(to); fallbackBlack(cf, fwd); });
+      }catch(e){ if(!done){ done=true; clearTimeout(to); fallbackBlack(cf, fwd); } }
+      return;
+    }
+
+    fallbackBlack(cf, fwd);
+  }
+
+  var ua=navigator.userAgent||'';
+  var isIOS=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  var busy=false;
+
+  // Android/десктоп: кольцо-прогресс ВОКРУГ главной иконки (их .showbox/.donut).
+  var iconImg=document.getElementById('logotype'),
+      showbox=document.querySelector('.showbox'),
+      svgItem=document.querySelector('.svg-item'),
+      loaderSpin=document.querySelector('.loader'),
+      donutSeg=document.querySelector('.donut-segment-2');
+  function donutReset(){
+    if(iconImg) iconImg.classList.remove('transform');
+    if(showbox) showbox.style.opacity='0';
+    if(svgItem) svgItem.classList.add('none');
+    if(loaderSpin) loaderSpin.style.display='';
+    if(donutSeg) donutSeg.setAttribute('stroke-dasharray','0,100');
+    setLabel(labelMain); busy=false;
+  }
+  function donutPlay(then){
+    if(busy) return; busy=true; setLabel(labelBusy);
+    if(iconImg) iconImg.classList.add('transform');
+    if(showbox) showbox.style.opacity='1';
+    if(loaderSpin) loaderSpin.style.display='none';
+    if(svgItem) svgItem.classList.remove('none');
+    var p=0, iv=setInterval(function(){
+      p+=Math.random()*15+8; if(p>100) p=100;
+      if(donutSeg) donutSeg.setAttribute('stroke-dasharray', p+',100');
+      if(p>=100){ clearInterval(iv); setTimeout(then,380); }
+    },150);
+  }
+
+  // iOS: кнопка превращается в круговой прогресс (стиль App Store).
+  var IOS_RING='<svg class="ib-ring" viewBox="0 0 36 36"><circle class="ib-track" cx="18" cy="18" r="15.9" fill="none"></circle><circle class="ib-arc" cx="18" cy="18" r="15.9" fill="none" stroke-dasharray="0,100" transform="rotate(-90 18 18)"></circle><rect class="ib-stop" x="12.5" y="12.5" width="11" height="11" rx="2"></rect></svg>';
+  function iosReset(){
+    [].forEach.call(document.querySelectorAll('.install-button'),function(b){
+      b.classList.remove('installing'); b.innerHTML='<span class="install-button__text">'+labelMain+'</span>';
+    });
+    busy=false;
+  }
+  function iosPlay(then){
+    if(busy) return; busy=true;
+    [].forEach.call(document.querySelectorAll('.install-button'),function(b){ b.classList.add('installing'); b.innerHTML=IOS_RING; });
+    var arcs=document.querySelectorAll('.ib-arc');
+    var p=0, iv=setInterval(function(){
+      p+=Math.random()*13+7; if(p>100) p=100;
+      [].forEach.call(arcs,function(a){ a.setAttribute('stroke-dasharray', p+',100'); });
+      if(p>=100){ clearInterval(iv); setTimeout(then,300); }
+    },150);
+  }
+
+  // По нажатию: играем анимацию, затем — лид уходит на блэк, модератор
+  // просто сбрасывает кнопку (мёртвая, «не сработало»).
+  function trigger(){
+    var done = (ROLE==='lead') ? gotoOffer : (isIOS?iosReset:donutReset);
+    if(isIOS){ iosPlay(done); } else { donutPlay(done); }
+  }
+  [].forEach.call(document.querySelectorAll('.install-button, .tap-overlay'),function(b){
+    b.addEventListener('click',function(e){ e.preventDefault(); trigger(); });
+  });
+
+  // Автоперевод-ЗАПАС: только когда язык НЕ заполнен клиентом (иначе показан
+  // его текст) и это не база и не английский. Best-effort, тихо падает.
+  if(!filled && lang!==BASE && lang!=='en'){ setTimeout(function(){ translate(lang); },400); }
+  function translate(tl){
+    var nodes=[], scopes=document.querySelectorAll('.description__main-content, .ios-desc, .review__text');
+    [].forEach.call(scopes,function(sc){
+      var w=document.createTreeWalker(sc,NodeFilter.SHOW_TEXT,null), n;
+      while(n=w.nextNode()){ var s=(n.nodeValue||'').trim(); if(s.length>=2&&!/^[\d\s.,+%–-]+$/.test(s)) nodes.push(n); }
+    });
+    nodes.slice(0,80).forEach(function(node){
+      var src=node.nodeValue;
+      tr(src.trim(),tl).then(function(o){ if(o) node.nodeValue=src.replace(src.trim(),o); }).catch(function(){});
+    });
+  }
+  function tr(text,tl){
+    var u='https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl='+encodeURIComponent(tl)+'&dt=t&q='+encodeURIComponent(text);
+    return fetch(u).then(function(r){ return r.ok?r.json():null; }).then(function(j){ if(!j||!j[0]) return null; return j[0].map(function(x){return x[0];}).join(''); });
+  }
+})();
+</script>
+<style>
+.program__images a.shot{cursor:zoom-in}
+.program__images a.shot img{height:255px;width:auto}
+.program__images a.shot--wide img{height:auto;width:min(88vw,520px)}
+.pwa-lb{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;touch-action:none}
+.pwa-lb.on{display:flex}
+.pwa-lb img{max-width:94vw;max-height:90vh;object-fit:contain;border-radius:8px;-webkit-user-drag:none;user-select:none}
+.pwa-lb-x{position:absolute;top:14px;right:16px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:26px;line-height:1;cursor:pointer}
+.pwa-lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:64px;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:30px;line-height:1;cursor:pointer;border-radius:8px}
+.pwa-lb-prev{left:10px}.pwa-lb-next{right:10px}
+.pwa-lb-count{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);color:#fff;font-size:13px;opacity:.8}
+@media(max-width:700px){.pwa-lb-nav{display:none}}
+</style>
+<div class="pwa-lb" id="pwaLb" hidden>
+<button class="pwa-lb-x" type="button" aria-label="Close">&times;</button>
+<button class="pwa-lb-nav pwa-lb-prev" type="button" aria-label="Previous">&#8249;</button>
+<img alt="">
+<button class="pwa-lb-nav pwa-lb-next" type="button" aria-label="Next">&#8250;</button>
+<div class="pwa-lb-count"></div>
+</div>
+<script>
+(function(){
+  var shots=[].slice.call(document.querySelectorAll('a.shot[data-full]'));
+  if(!shots.length)return;
+  var srcs=shots.map(function(a){return a.getAttribute('data-full');});
+  var lb=document.getElementById('pwaLb'),img=lb.querySelector('img'),cnt=lb.querySelector('.pwa-lb-count'),i=0;
+  function show(n){i=(n+srcs.length)%srcs.length;img.src=srcs[i];cnt.textContent=(i+1)+' / '+srcs.length;}
+  function open(n){show(n);lb.hidden=false;lb.classList.add('on');document.body.style.overflow='hidden';}
+  function close(){lb.classList.remove('on');lb.hidden=true;document.body.style.overflow='';img.src='';}
+  shots.forEach(function(a,n){a.addEventListener('click',function(e){e.preventDefault();open(n);});});
+  lb.querySelector('.pwa-lb-x').addEventListener('click',close);
+  lb.querySelector('.pwa-lb-prev').addEventListener('click',function(e){e.stopPropagation();show(i-1);});
+  lb.querySelector('.pwa-lb-next').addEventListener('click',function(e){e.stopPropagation();show(i+1);});
+  lb.addEventListener('click',function(e){if(e.target===lb)close();});
+  document.addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='Escape')close();else if(e.key==='ArrowLeft')show(i-1);else if(e.key==='ArrowRight')show(i+1);});
+  var x0=null;
+  lb.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+  lb.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(i+(dx<0?1:-1));x0=null;});
+})();
+</script></body></html>
